@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ร้านค้าพันธมิตร | Bottle2Cash ส่วนกลาง</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Admin Auth Guard -->
+  <script src="js/admin-auth.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay" onclick="toggleMobileAdminSidebar()"></div>
+
+    <!-- ===== ADMIN SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon">
+          <div class="brand-info">
+            <span class="brand-name">ผู้ดูแลระบบกลาง</span>
+            <span class="brand-desc">ระบบบริหารจัดการส่วนกลาง</span>
+          </div>
+          <button type="button" class="sidebar-mobile-close" onclick="toggleMobileAdminSidebar()" aria-label="ปิดเมนู" title="ปิดเมนู">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="admin-dashboard.html" class="nav-item">
+            <i data-lucide="layout-grid"></i>
+            <span>ภาพรวมระบบ</span>
+          </a>
+          <a href="admin-bottles.html" class="nav-item">
+            <i data-lucide="recycle"></i>
+            <span>ประเภทขวด & แต้ม</span>
+          </a>
+          <a href="admin-students.html" class="nav-item">
+            <i data-lucide="users"></i>
+            <span>จัดการนิสิต</span>
+          </a>
+          <a href="admin-stores.html" class="nav-item active">
+            <i data-lucide="store"></i>
+            <span>จัดการร้านค้า</span>
+          </a>
+          <a href="admin-coupons.html" class="nav-item">
+            <i data-lucide="ticket"></i>
+            <span>จัดการคูปอง</span>
+          </a>
+          <a href="admin-reports.html" class="nav-item">
+            <i data-lucide="file-text"></i>
+            <span>บันทึกธุรกรรม</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-box">
+          <div class="user-profile-link">
+            <div class="user-avatar-sm" style="background-color: var(--color-primary-soft); display: flex; align-items: center; justify-content: center; color: var(--color-primary);">
+              <i data-lucide="user" style="width: 20px; height: 20px;"></i>
+            </div>
+            <div class="user-details">
+              <span class="user-name-sm">ผู้ดูแลระบบ</span>
+              <span class="user-role-sm">ระดับผู้ดูแล</span>
+            </div>
+          </div>
+          <button type="button" class="btn-logout-icon logout-btn" onclick="confirmAdminLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+      <!-- Mobile Topbar with Menu Toggle and Logout Action -->
+      <div class="mobile-topbar">
+        <div class="mobile-topbar-left">
+          <button type="button" class="mobile-menu-toggle" onclick="toggleMobileAdminSidebar()" aria-label="เปิดเมนู" title="เปิดเมนู">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="mobile-brand">
+            <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon" style="width: 28px; height: 28px;">
+            <span class="mobile-brand-title" style="font-size: 15px; font-weight: 700; color: var(--color-primary);">ระบบส่วนกลาง</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout-icon" onclick="confirmAdminLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+          <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <!-- Header Row -->
+      <div class="admin-header-row">
+        <div>
+          <h1 class="admin-header-title">ร้านค้าพันธมิตร</h1>
+          <p class="admin-header-desc">จัดการบัญชีร้านค้าพันธมิตร ตรวจสอบข้อมูลผู้ใช้ และควบคุมสถานะการเปิด/ปิดบริการ</p>
+        </div>
+        <button class="btn-wireframe" onclick="openModal('add-store-modal')">
+          <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+          <span>เพิ่มร้านค้าใหม่</span>
+        </button>
+      </div>
+
+      <!-- Stores Table Card (Empty State by default per user request) -->
+      <div class="wireframe-table-card">
+        <div class="table-responsive">
+          <table class="admin-wireframe-table">
+            <thead>
+              <tr>
+                <th style="width: 90px;">รหัส</th>
+                <th>ชื่อร้านค้า & หมวดหมู่</th>
+                <th>ชื่อผู้ใช้</th>
+                <th>สถานะ</th>
+                <th style="text-align: right; width: 220px;">การจัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="stores-table-body">
+              <!-- Rendered via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State Container when no stores -->
+        <div id="stores-empty-state" class="table-empty-container" style="padding: 100px 20px;">
+          <i data-lucide="store" class="table-empty-icon" style="width: 64px; height: 64px; margin-bottom: 16px;"></i>
+          <span class="table-empty-text" style="font-size: 17px;">ยังไม่มีข้อมูลร้านค้าพันธมิตร</span>
+          <span class="table-empty-subtext" style="font-size: 13.5px; margin-top: 4px;">กดปุ่ม “+ เพิ่มร้านค้าใหม่” เพื่อเริ่มสร้างร้านค้าพันธมิตร</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Store Modal (Framed Card) -->
+  <div id="add-store-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i data-lucide="store" style="width: 22px; height: 22px; color: #087F5B;"></i>
+          เพิ่มร้านค้าพันธมิตรใหม่
+        </h3>
+        <button type="button" class="modal-close-btn" onclick="closeModal('add-store-modal')" aria-label="ปิด">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreateStore(event)">
+        <div class="form-group">
+          <label for="store-name" class="form-label">ชื่อร้านค้า</label>
+          <input type="text" id="store-name" class="form-input" placeholder="เช่น Cafe Green Network" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="store-category" class="form-label">หมวดหมู่ร้านค้า</label>
+          <select id="store-category" class="form-input" required>
+            <option value="เครื่องดื่ม">เครื่องดื่ม</option>
+            <option value="อาหาร">อาหาร</option>
+            <option value="ของที่ระลึก">ของที่ระลึก</option>
+            <option value="เบเกอรี่">เบเกอรี่</option>
+          </select>
+        </div>
+
+        <div class="admin-modal-row">
+          <div class="form-group">
+            <label for="store-username" class="form-label">ชื่อผู้ใช้สำหรับเข้าระบบ</label>
+            <input type="text" id="store-username" class="form-input" placeholder="เช่น greenup" required autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="store-password" class="form-label">รหัสผ่านเริ่มต้น</label>
+            <input type="password" id="store-password" class="form-input" placeholder="••••••••" required autocomplete="new-password">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; padding-top: 16px; border-top: 1px solid #F1F3F5;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('add-store-modal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" style="background-color: var(--color-primary); color: #FFFFFF; font-weight: 600;">บันทึกร้านค้า</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Store Confirmation Modal (Framed Card) -->
+  <div id="delete-store-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 420px; text-align: center;">
+      <div style="width: 54px; height: 54px; border-radius: 50%; background-color: #FFF5F5; color: #E03131; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <i data-lucide="trash-2" style="width: 26px; height: 26px;"></i>
+      </div>
+      <h3 style="font-size: 19px; font-weight: 700; color: #1F2937; margin-bottom: 8px;">ยืนยันการลบร้านค้า</h3>
+      <p style="font-size: 14px; color: #6B7280; line-height: 1.5; margin-bottom: 24px;">
+        คุณต้องการลบร้านค้า <strong id="delete-store-name" style="color: #1F2937;"></strong> ออกจากระบบใช่หรือไม่?
+      </p>
+      <input type="hidden" id="target-delete-store-id">
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('delete-store-modal')" style="flex: 1;">ยกเลิก</button>
+        <button type="button" class="btn-wireframe" onclick="executeDeleteStore()" style="flex: 1; border-color: #E03131; color: #E03131; font-weight: 600;">ยืนยันการลบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal (Framed Card) -->
+  <div id="admin-logout-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 400px; text-align: center;">
+      <div style="width: 54px; height: 54px; border-radius: 50%; background-color: #FFF5F5; color: #E03131; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <i data-lucide="log-out" style="width: 26px; height: 26px;"></i>
+      </div>
+      <h3 style="font-size: 19px; font-weight: 700; color: #1F2937; margin-bottom: 8px;">ยืนยันออกจากระบบผู้ดูแล</h3>
+      <p style="font-size: 14px; color: #6B7280; line-height: 1.5; margin-bottom: 24px;">คุณต้องการออกจากระบบบริหารจัดการส่วนกลางใช่หรือไม่?</p>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('admin-logout-modal')" style="flex: 1;">ยกเลิก</button>
+        <button type="button" class="btn-wireframe" onclick="handleAdminLogout()" style="flex: 1; border-color: #E03131; color: #E03131; font-weight: 600;">ยืนยันออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Admin JS -->
+  <script src="js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      highlightActiveAdminNav();
+      renderStoresTable();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    function renderStoresTable() {
+      const tbody = document.getElementById('stores-table-body');
+      const emptyState = document.getElementById('stores-empty-state');
+      if (!tbody || !emptyState) return;
+
+      const stores = getStores();
+
+      if (stores.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'flex';
+      } else {
+        emptyState.style.display = 'none';
+        tbody.innerHTML = stores.map(s => {
+          const isActive = s.status === 'active';
+          return `
+            <tr>
+              <td style="font-weight: 500; color: #1F2937;">${s.id}</td>
+              <td style="font-weight: 600; color: #1F2937;">${s.name}</td>
+              <td style="color: #6B7280;">${s.username}</td>
+              <td>
+                <div style="display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: #1F2937;">
+                  <span style="width: 7px; height: 7px; border-radius: 50%; background-color: ${isActive ? '#1F2937' : '#9CA3AF'}; display: inline-block;"></span>
+                  <span>${isActive ? 'เปิดให้บริการ' : 'ปิดบริการชั่วคราว'}</span>
+                </div>
+              </td>
+              <td style="text-align: right;">
+                <div style="display: inline-flex; gap: 8px;">
+                  <button type="button" class="btn-table-pill" onclick="handleToggleStatus('${s.id}')">
+                    <i data-lucide="${isActive ? 'circle-pause' : 'play'}"></i>
+                    <span>${isActive ? 'ปิดใช้งาน' : 'เปิดใช้งาน'}</span>
+                  </button>
+                  <button type="button" class="btn-table-pill btn-table-pill-danger" onclick="confirmDeleteStore('${s.id}', '${s.name}')">
+                    <i data-lucide="trash-2"></i>
+                    <span>ลบ</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleToggleStatus(id) {
+      toggleStoreStatus(id);
+      renderStoresTable();
+    }
+
+    function confirmDeleteStore(id, name) {
+      document.getElementById('target-delete-store-id').value = id;
+      document.getElementById('delete-store-name').textContent = name;
+      openModal('delete-store-modal');
+    }
+
+    function executeDeleteStore() {
+      const id = document.getElementById('target-delete-store-id').value;
+      if (id) {
+        deleteStore(id);
+        closeModal('delete-store-modal');
+        renderStoresTable();
+      }
+    }
+
+    function handleCreateStore(event) {
+      event.preventDefault();
+      const name = document.getElementById('store-name').value;
+      const category = document.getElementById('store-category').value;
+      const username = document.getElementById('store-username').value;
+      const password = document.getElementById('store-password').value;
+
+      addStore({ name, category, username, password });
+      closeModal('add-store-modal');
+      event.target.reset();
+      renderStoresTable();
+    }
+  </script>
+</body>
+</html>

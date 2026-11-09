@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติการรีไซเคิลขวด | Bottle2Cash</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .filter-select-wrapper {
+      min-width: 160px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon">
+          <div class="brand-info">
+            <span class="brand-name">Bottle2Cash</span>
+            <span class="brand-desc">ระบบแลกขวดพลาสติกและสะสมคะแนน</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item">
+            <i data-lucide="home"></i>
+            <span>หน้าหลัก</span>
+          </a>
+          <a href="connect.html" class="nav-item">
+            <i data-lucide="qr-code"></i>
+            <span>เชื่อมต่อตู้</span>
+          </a>
+          <a href="history.html" class="nav-item active">
+            <i data-lucide="history"></i>
+            <span>ประวัติ</span>
+          </a>
+          <a href="rewards.html" class="nav-item">
+            <i data-lucide="gift"></i>
+            <span>แลกรางวัล & คูปอง</span>
+          </a>
+          <a href="profile.html" class="nav-item">
+            <i data-lucide="user-round"></i>
+            <span>โปรไฟล์</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-box">
+          <a href="profile.html" class="user-profile-link">
+            <div class="user-avatar-sm">
+              <i data-lucide="user-round"></i>
+            </div>
+            <div class="user-details">
+              <span class="user-name-sm">ฟิโลโฟก</span>
+              <span class="user-role-sm">รหัส 67021332</span>
+            </div>
+          </a>
+          <button type="button" class="btn-logout-icon" onclick="confirmLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Mobile Topbar -->
+      <!-- Mobile Topbar -->
+      <div class="mobile-topbar">
+        <div class="mobile-brand">
+          <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon" style="width: 28px; height: 28px;">
+          <span class="mobile-brand-title">Bottle2Cash</span>
+        </div>
+        <button type="button" class="btn-logout-icon" onclick="confirmLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+          <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="content-inner">
+        <!-- Page Header -->
+        <header class="page-header">
+          <div class="page-title-group">
+            <h1>
+              <i data-lucide="history"></i>
+              <span>ประวัติการรีไซเคิลขวด</span>
+            </h1>
+            <p class="page-subtitle">ตรวจสอบบันทึกการนำขวดเข้าระบบและคะแนนที่ได้รับ</p>
+          </div>
+
+          <div class="filter-select-wrapper">
+            <select class="form-select" onchange="applyFilter(this.value)" aria-label="กรองข้อมูล">
+              <option value="all">ทั้งหมด</option>
+              <option value="pass">ผ่านการตรวจสอบ</option>
+              <option value="fail">ไม่ผ่านการตรวจสอบ</option>
+              <option value="empty">ยังไม่มีประวัติ</option>
+            </select>
+          </div>
+        </header>
+
+        <!-- History Card -->
+        <div class="card" style="padding: 0; overflow: hidden;">
+          <div class="data-table-container" style="border: none; border-radius: 0;">
+            <table id="historyTable" class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">#</th>
+                  <th>วันที่ / เวลา</th>
+                  <th>ประเภทขวด / ตู้ RVM</th>
+                  <th>จำนวน</th>
+                  <th>คะแนนที่ได้รับ</th>
+                  <th>ผลการตรวจ AI</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <!-- Dynamically populated by history.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State (Shown when no items) -->
+          <div id="historyEmptyState" class="empty-state" style="display: none; padding: 70px 24px;">
+            <div style="width: 60px; height: 60px; border-radius: 50%; background-color: #F1F5F3; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+              <i data-lucide="clock-3" style="width: 32px; height: 32px; color: #94A3B8;"></i>
+            </div>
+            <h3 class="empty-state-title">ยังไม่มีประวัติการรีไซเคิลขวด</h3>
+            <p class="empty-state-desc">เมื่อคุณนำขวดเข้าสู่ระบบ ประวัติจะถูกแสดงที่นี่</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+      <!-- Mobile Bottom Navigation Bar (Student Portal) -->
+    <nav class="mobile-bottom-nav">
+      <a href="dashboard.html" class="bottom-nav-item">
+        <i data-lucide="home"></i>
+        <span>หน้าหลัก</span>
+      </a>
+      <a href="connect.html" class="bottom-nav-item">
+        <i data-lucide="qr-code"></i>
+        <span>เชื่อมต่อตู้</span>
+      </a>
+      <a href="rewards.html" class="bottom-nav-item">
+        <i data-lucide="gift"></i>
+        <span>แลกรางวัล</span>
+      </a>
+      <a href="history.html" class="bottom-nav-item">
+        <i data-lucide="history"></i>
+        <span>ประวัติ</span>
+      </a>
+      <a href="profile.html" class="bottom-nav-item">
+        <i data-lucide="user-round"></i>
+        <span>โปรไฟล์</span>
+      </a>
+    </nav>
+
+    <!-- Logout Confirmation Modal -->
+  <div id="logout-modal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i data-lucide="log-out"></i>
+          <span>ยืนยันการออกจากระบบ</span>
+        </h3>
+        <button type="button" class="modal-close-btn" onclick="closeLogoutModal()" aria-label="ปิด">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>คุณต้องการออกจากระบบ Bottle2Cash บนอุปกรณ์นี้ใช่หรือไม่?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeLogoutModal()">ยกเลิก</button>
+        <button type="button" class="btn btn-danger" onclick="executeLogout()">ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

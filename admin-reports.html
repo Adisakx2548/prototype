@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บันทึกรายงานและธุรกรรม | Bottle2Cash ส่วนกลาง</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Admin Auth Guard -->
+  <script src="js/admin-auth.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay" onclick="toggleMobileAdminSidebar()"></div>
+
+    <!-- ===== ADMIN SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon">
+          <div class="brand-info">
+            <span class="brand-name">ผู้ดูแลระบบกลาง</span>
+            <span class="brand-desc">ระบบบริหารจัดการส่วนกลาง</span>
+          </div>
+          <button type="button" class="sidebar-mobile-close" onclick="toggleMobileAdminSidebar()" aria-label="ปิดเมนู" title="ปิดเมนู">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="admin-dashboard.html" class="nav-item">
+            <i data-lucide="layout-grid"></i>
+            <span>ภาพรวมระบบ</span>
+          </a>
+          <a href="admin-bottles.html" class="nav-item">
+            <i data-lucide="recycle"></i>
+            <span>ประเภทขวด & แต้ม</span>
+          </a>
+          <a href="admin-students.html" class="nav-item">
+            <i data-lucide="users"></i>
+            <span>จัดการนิสิต</span>
+          </a>
+          <a href="admin-stores.html" class="nav-item">
+            <i data-lucide="store"></i>
+            <span>จัดการร้านค้า</span>
+          </a>
+          <a href="admin-coupons.html" class="nav-item">
+            <i data-lucide="ticket"></i>
+            <span>จัดการคูปอง</span>
+          </a>
+          <a href="admin-reports.html" class="nav-item active">
+            <i data-lucide="file-text"></i>
+            <span>บันทึกรายงาน</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-box">
+          <div class="user-profile-link">
+            <div class="user-avatar-sm" style="background-color: var(--color-primary-soft); display: flex; align-items: center; justify-content: center; color: var(--color-primary);">
+              <i data-lucide="user" style="width: 20px; height: 20px;"></i>
+            </div>
+            <div class="user-details">
+              <span class="user-name-sm">ผู้ดูแลระบบ</span>
+              <span class="user-role-sm">ระดับผู้ดูแล</span>
+            </div>
+          </div>
+          <button type="button" class="btn-logout-icon logout-btn" onclick="confirmAdminLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+      <!-- Mobile Topbar with Menu Toggle and Logout Action -->
+      <div class="mobile-topbar">
+        <div class="mobile-topbar-left">
+          <button type="button" class="mobile-menu-toggle" onclick="toggleMobileAdminSidebar()" aria-label="เปิดเมนู" title="เปิดเมนู">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="mobile-brand">
+            <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon" style="width: 28px; height: 28px;">
+            <span class="mobile-brand-title" style="font-size: 15px; font-weight: 700; color: var(--color-primary);">ระบบส่วนกลาง</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout-icon" onclick="confirmAdminLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+          <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <!-- Header Row -->
+      <div class="admin-header-row">
+        <div>
+          <h1 class="admin-header-title">บันทึกรายงานและธุรกรรมระบบ</h1>
+          <p class="admin-header-desc">ตรวจสอบบันทึกการทำธุรกรรมรีไซเคิล การแลกใช้คูปอง และประวัติการทำงานของเครื่อง RVM ทั้งหมด</p>
+        </div>
+        <button class="btn-wireframe" onclick="exportReportToCSV()">
+          <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+          <span>ส่งออกรายงาน</span>
+        </button>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="report-filter-bar">
+        <input type="text" id="report-search-input" class="filter-input-search" placeholder="ค้นหารหัสนิสิต หรือรหัสธุรกรรม..." oninput="filterReports()">
+
+        <select id="filter-rvm-select" class="filter-select" onchange="filterReports()" aria-label="เลือกเครื่องรีไซเคิล">
+          <option value="all">เครื่อง RVM ทั้งหมด</option>
+          <option value="อาคาร ICT">ตู้ RVM อาคาร ICT</option>
+          <option value="โรงอาหารกลาง">ตู้ RVM โรงอาหารกลาง</option>
+        </select>
+
+        <select id="filter-type-select" class="filter-select" onchange="filterReports()" aria-label="เลือกประเภทธุรกรรม">
+          <option value="all">ธุรกรรมทุกประเภท</option>
+          <option value="นำขวดเข้าระบบ">นำขวดเข้าระบบ</option>
+          <option value="แลกคูปอง">แลกคูปอง</option>
+        </select>
+
+        <select id="filter-date-select" class="filter-select" onchange="filterReports()" aria-label="ช่วงเวลา">
+          <option value="all">ช่วงเวลาทั้งหมด</option>
+          <option value="today">วันนี้</option>
+          <option value="week">7 วันล่าสุด</option>
+          <option value="month">เดือนนี้</option>
+        </select>
+      </div>
+
+      <!-- Reports Table Card -->
+      <div class="wireframe-table-card">
+        <div class="table-responsive">
+          <table class="admin-wireframe-table">
+            <thead>
+              <tr>
+                <th style="width: 110px;">รหัสธุรกรรม</th>
+                <th>วันและเวลา</th>
+                <th>นิสิต / ผู้ใช้งาน</th>
+                <th>ประเภทธุรกรรม</th>
+                <th>จุดบริการ</th>
+                <th>แต้มที่มีการเปลี่ยนแปลง</th>
+                <th>ผลการตรวจสอบ AI</th>
+              </tr>
+            </thead>
+            <tbody id="reports-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="reports-empty-state" class="table-empty-container" style="display: none; padding: 60px 20px;">
+          <i data-lucide="file-search" class="table-empty-icon"></i>
+          <span class="table-empty-text">ไม่พบข้อมูลตามตัวกรองที่เลือก</span>
+          <span class="table-empty-subtext">กรุณาปรับคำค้นหาหรือตัวกรองเพื่อค้นหาประวัติธุรกรรมอีกครั้ง</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="admin-logout-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 400px; text-align: center;">
+      <div style="width: 52px; height: 52px; border-radius: 50%; background-color: #FFF5F5; color: #E03131; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <i data-lucide="log-out" style="width: 26px; height: 26px;"></i>
+      </div>
+      <h3 style="font-size: 18px; font-weight: 700; color: #1F2937; margin-bottom: 8px;">ยืนยันออกจากระบบผู้ดูแล</h3>
+      <p style="font-size: 14px; color: #6B7280; line-height: 1.5; margin-bottom: 24px;">คุณต้องการออกจากระบบบริหารจัดการส่วนกลางใช่หรือไม่?</p>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button class="btn btn-secondary" onclick="closeModal('admin-logout-modal')" style="flex: 1;">ยกเลิก</button>
+        <button class="btn-wireframe" onclick="handleAdminLogout()" style="flex: 1; border-color: #E03131; color: #E03131;">ยืนยันออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Admin JS -->
+  <script src="js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      highlightActiveAdminNav();
+      filterReports();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    function filterReports() {
+      const searchVal = (document.getElementById('report-search-input')?.value || '').trim().toLowerCase();
+      const rvmVal = document.getElementById('filter-rvm-select')?.value || 'all';
+      const typeVal = document.getElementById('filter-type-select')?.value || 'all';
+
+      const allReports = getReports();
+      const tbody = document.getElementById('reports-table-body');
+      const emptyState = document.getElementById('reports-empty-state');
+      if (!tbody || !emptyState) return;
+
+      const filtered = allReports.filter(r => {
+        const matchSearch = !searchVal || r.id.toLowerCase().includes(searchVal) || r.user.toLowerCase().includes(searchVal);
+        const matchRvm = rvmVal === 'all' || r.location.includes(rvmVal);
+        const matchType = typeVal === 'all' || r.type.includes(typeVal);
+        return matchSearch && matchRvm && matchType;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'flex';
+      } else {
+        emptyState.style.display = 'none';
+        tbody.innerHTML = filtered.map(r => `
+          <tr>
+            <td style="font-weight: 500; color: #1F2937;">${r.id}</td>
+            <td style="color: #6B7280; font-size: 13px;">${r.date}</td>
+            <td style="font-weight: 600; color: #1F2937;">${r.user}</td>
+            <td>${r.type}</td>
+            <td>${r.location}</td>
+            <td style="font-weight: 700; color: #1F2937;">${r.point}</td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: #1F2937;">
+                <span style="width: 7px; height: 7px; border-radius: 50%; background-color: #1F2937; display: inline-block;"></span>
+                <span>${r.result}</span>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function exportReportToCSV() {
+      const reports = getReports();
+      let csvContent = 'data:text/csv;charset=utf-8,\uFEFF';
+      csvContent += 'รหัสธุรกรรม,วันและเวลา,ผู้ทำรายการ,ประเภทธุรกรรม,จุดบริการ,คะแนน,ผลการตรวจสอบ\n';
+
+      reports.forEach(r => {
+        csvContent += `"${r.id}","${r.date}","${r.user}","${r.type}","${r.location}","${r.point}","${r.result}"\n`;
+      });
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', 'bottle2cash_transaction_report.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>

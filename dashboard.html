@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หน้าหลัก | Bottle2Cash</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon">
+          <div class="brand-info">
+            <span class="brand-name">Bottle2Cash</span>
+            <span class="brand-desc">ระบบแลกขวดพลาสติกและสะสมคะแนน</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item active">
+            <i data-lucide="home"></i>
+            <span>หน้าหลัก</span>
+          </a>
+          <a href="connect.html" class="nav-item">
+            <i data-lucide="qr-code"></i>
+            <span>เชื่อมต่อตู้</span>
+          </a>
+          <a href="history.html" class="nav-item">
+            <i data-lucide="history"></i>
+            <span>ประวัติ</span>
+          </a>
+          <a href="rewards.html" class="nav-item">
+            <i data-lucide="gift"></i>
+            <span>แลกรางวัล & คูปอง</span>
+          </a>
+          <a href="profile.html" class="nav-item">
+            <i data-lucide="user-round"></i>
+            <span>โปรไฟล์</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-box">
+          <a href="profile.html" class="user-profile-link">
+            <div class="user-avatar-sm">
+              <i data-lucide="user-round"></i>
+            </div>
+            <div class="user-details">
+              <span class="user-name-sm">ฟิโลโฟก</span>
+              <span class="user-role-sm">รหัส 67021332</span>
+            </div>
+          </a>
+          <button type="button" class="btn-logout-icon" onclick="confirmLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Mobile Topbar -->
+      <!-- Mobile Topbar -->
+      <div class="mobile-topbar">
+        <div class="mobile-brand">
+          <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon" style="width: 28px; height: 28px;">
+          <span class="mobile-brand-title">Bottle2Cash</span>
+        </div>
+        <button type="button" class="btn-logout-icon" onclick="confirmLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+          <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="content-inner">
+        <!-- Page Header -->
+        <header class="page-header">
+          <div class="page-title-group">
+            <h1>สวัสดี, <span id="dashWelcomeName">ฟิโลโฟก</span></h1>
+            <p class="page-subtitle">ภาพรวมการใช้งานระบบ</p>
+          </div>
+          <a href="connect.html" class="btn btn-primary">
+            <i data-lucide="qr-code"></i>
+            <span>สแกน QR เชื่อมต่อเครื่อง</span>
+          </a>
+        </header>
+
+        <!-- 3 Summary Cards -->
+        <section class="summary-grid">
+          <!-- Card 1: Points -->
+          <div class="summary-card summary-card-primary">
+            <div class="summary-card-header">
+              <i data-lucide="coins"></i>
+              <span>คะแนนสะสม</span>
+            </div>
+            <div class="summary-card-body">
+              <div class="summary-card-value">1,000 <span class="summary-card-unit">คะแนน</span></div>
+              <i data-lucide="sparkles" class="summary-card-badge-icon"></i>
+            </div>
+            <div class="summary-card-sub">แลกรางวัลได้แล้ววันนี้</div>
+          </div>
+
+          <!-- Card 2: Recycled Bottles -->
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <i data-lucide="recycle"></i>
+              <span>ขวดที่รีไซเคิลแล้ว</span>
+            </div>
+            <div class="summary-card-body">
+              <div class="summary-card-value">0 <span class="summary-card-unit">ขวด</span></div>
+              <i data-lucide="cylinder" class="summary-card-badge-icon"></i>
+            </div>
+            <div class="summary-card-sub">รวมทั้งหมด (ทุกรายการ)</div>
+          </div>
+
+          <!-- Card 3: CO2 Saved -->
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <i data-lucide="leaf"></i>
+              <span>ปริมาณการลด CO₂</span>
+            </div>
+            <div class="summary-card-body">
+              <div class="summary-card-value">0.00 <span class="summary-card-unit">kgCO₂e</span></div>
+              <i data-lucide="cloud" class="summary-card-badge-icon"></i>
+            </div>
+            <div class="summary-card-sub">ผลจากการนำขวด PET กลับมารีไซเคิล</div>
+          </div>
+        </section>
+
+        <!-- 2 Columns: Chart & Recent Transactions -->
+        <section class="dashboard-details-grid">
+          <!-- Chart -->
+          <div class="card chart-card">
+            <div class="chart-card-header">
+              <h2 class="card-title">
+                <i data-lucide="chart-column"></i>
+                <span>ขวดที่รีไซเคิล 7 วันล่าสุด</span>
+              </h2>
+            </div>
+            <div class="chart-container">
+              <canvas id="recycleWeekChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div class="card transactions-card">
+            <div class="transactions-header">
+              <h2 class="card-title">
+                <i data-lucide="history"></i>
+                <span>ธุรกรรมล่าสุด</span>
+              </h2>
+              <a href="history.html" class="view-all-link">
+                <span>ดูทั้งหมด</span>
+                <i data-lucide="chevron-right"></i>
+              </a>
+            </div>
+
+            <div class="transactions-list">
+              <div class="transaction-item">
+                <div class="transaction-left">
+                  <div class="transaction-icon-box">
+                    <i data-lucide="recycle"></i>
+                  </div>
+                  <div class="transaction-info">
+                    <span class="transaction-title">นำขวด PET เข้าระบบ</span>
+                    <span class="transaction-date">10 ต.ค. 2569 14:20</span>
+                  </div>
+                </div>
+                <span class="badge badge-point">+10 คะแนน</span>
+              </div>
+
+              <div class="transaction-item">
+                <div class="transaction-left">
+                  <div class="transaction-icon-box">
+                    <i data-lucide="recycle"></i>
+                  </div>
+                  <div class="transaction-info">
+                    <span class="transaction-title">นำขวด PET เข้าระบบ</span>
+                    <span class="transaction-date">9 ต.ค. 2569 16:40</span>
+                  </div>
+                </div>
+                <span class="badge badge-point">+10 คะแนน</span>
+              </div>
+
+              <div class="transaction-item">
+                <div class="transaction-left">
+                  <div class="transaction-icon-box">
+                    <i data-lucide="recycle"></i>
+                  </div>
+                  <div class="transaction-info">
+                    <span class="transaction-title">นำขวด PET เข้าระบบ</span>
+                    <span class="transaction-date">8 ต.ค. 2569 11:05</span>
+                  </div>
+                </div>
+                <span class="badge badge-point">+20 คะแนน</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Advice Banner -->
+        <div class="info-banner">
+          <i data-lucide="info"></i>
+          <span>คำแนะนำ: ใช้ขวด PET ที่สะอาดและไม่บุบ เพื่อให้ระบบตรวจสอบได้แม่นยำ</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+      <!-- Mobile Bottom Navigation Bar (Student Portal) -->
+    <nav class="mobile-bottom-nav">
+      <a href="dashboard.html" class="bottom-nav-item">
+        <i data-lucide="home"></i>
+        <span>หน้าหลัก</span>
+      </a>
+      <a href="connect.html" class="bottom-nav-item">
+        <i data-lucide="qr-code"></i>
+        <span>เชื่อมต่อตู้</span>
+      </a>
+      <a href="rewards.html" class="bottom-nav-item">
+        <i data-lucide="gift"></i>
+        <span>แลกรางวัล</span>
+      </a>
+      <a href="history.html" class="bottom-nav-item">
+        <i data-lucide="history"></i>
+        <span>ประวัติ</span>
+      </a>
+      <a href="profile.html" class="bottom-nav-item">
+        <i data-lucide="user-round"></i>
+        <span>โปรไฟล์</span>
+      </a>
+    </nav>
+
+    <!-- Logout Confirmation Modal -->
+  <div id="logout-modal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i data-lucide="log-out"></i>
+          <span>ยืนยันการออกจากระบบ</span>
+        </h3>
+        <button type="button" class="modal-close-btn" onclick="closeLogoutModal()" aria-label="ปิด">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>คุณต้องการออกจากระบบ Bottle2Cash บนอุปกรณ์นี้ใช่หรือไม่?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeLogoutModal()">ยกเลิก</button>
+        <button type="button" class="btn btn-danger" onclick="executeLogout()">ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

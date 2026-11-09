@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบผู้ดูแล | Bottle2Cash</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Admin Auth Guard -->
+  <script src="js/admin-auth.js"></script>
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-card">
+      <!-- Brand Logo -->
+      <div class="auth-brand">
+        <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon">
+        <span class="auth-brand-name">Bottle2Cash</span>
+        <span class="auth-brand-desc">ระบบบริหารจัดการส่วนกลาง</span>
+      </div>
+
+      <!-- Admin Role Badge -->
+      <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+        <span class="badge" style="background-color: var(--color-primary-soft); color: var(--color-primary); font-size: 13px; padding: 6px 14px; border-radius: 20px; font-weight: 600;">
+          <i data-lucide="shield-check" style="width: 16px; height: 16px; margin-right: 6px;"></i>
+          เฉพาะผู้ดูแลระบบ
+        </span>
+      </div>
+
+      <div class="auth-form-section active">
+        <h1 class="auth-heading">เข้าสู่ระบบผู้ดูแล</h1>
+        <p class="auth-subtitle">กรุณากรอกบัญชีผู้ดูแลเพื่อเข้าสู่แผงควบคุมระบบ</p>
+
+        <form onsubmit="handleAdminSubmit(event)">
+          <div class="form-group">
+            <label for="admin-username" class="form-label">ชื่อผู้ใช้หรืออีเมลผู้ดูแล</label>
+            <div class="password-input-wrapper">
+              <input type="text" id="admin-username" class="form-input" placeholder="admin หรือ admin@sbru.ac.th" value="admin" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="admin-password" class="form-label">รหัสผ่าน</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="admin-password" class="form-input" placeholder="••••••••" value="admin123" required autocomplete="current-password">
+              <button type="button" class="password-toggle-btn" onclick="toggleAdminPassVisibility()" title="แสดงหรือซ่อนรหัสผ่าน" aria-label="แสดงหรือซ่อนรหัสผ่าน">
+                <i data-lucide="eye" id="toggle-pass-icon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-error" class="auth-error-msg" style="margin-bottom: 14px; display: none;"></div>
+
+          <button type="submit" id="admin-submit-btn" class="btn btn-primary btn-full" style="height: 46px; font-size: 15px;">
+            <i data-lucide="log-in" style="width: 18px; height: 18px;"></i>
+            เข้าสู่ระบบผู้ดูแล
+          </button>
+        </form>
+
+        <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--color-border); text-align: center;">
+          <a href="index.html" class="auth-toggle-link" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500;">
+            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+            กลับสู่หน้านิสิต
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+
+    function toggleAdminPassVisibility() {
+      const input = document.getElementById('admin-password');
+      const icon = document.getElementById('toggle-pass-icon');
+      if (!input || !icon) return;
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        input.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+      }
+      lucide.createIcons();
+    }
+
+    async function handleAdminSubmit(event) {
+      event.preventDefault();
+      const usernameInput = document.getElementById('admin-username');
+      const passwordInput = document.getElementById('admin-password');
+      const errorBox = document.getElementById('admin-error');
+      const submitBtn = document.getElementById('admin-submit-btn');
+
+      const username = usernameInput.value;
+      const password = passwordInput.value;
+
+      errorBox.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'กำลังตรวจสอบสิทธิ์...';
+
+      const result = await processAdminLogin(username, password);
+      if (result.success) {
+        window.location.replace('admin-dashboard.html');
+      } else {
+        errorBox.textContent = result.message;
+        errorBox.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i data-lucide="log-in" style="width: 18px; height: 18px;"></i> เข้าสู่ระบบผู้ดูแล';
+        lucide.createIcons();
+      }
+    }
+  </script>
+</body>
+</html>

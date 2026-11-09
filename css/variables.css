@@ -1,0 +1,27 @@
+:root {
+  /* Color Palette from design.md */
+  --color-primary: #087F5B;
+  --color-primary-dark: #056247;
+  --color-primary-soft: #DDF7EB;
+  --color-primary-tint: #F0FAF5;
+  --color-background: #F7FAF8;
+  --color-surface: #FFFFFF;
+  --color-border: #DFE8E3;
+  --color-text: #17231F;
+  --color-text-muted: #66736D;
+  --color-success: #16865D;
+  --color-warning: #D99016;
+  --color-danger: #D64545;
+  --color-info: #3978B8;
+
+  /* Dimensions & Spacing */
+  --sidebar-width: 224px;
+  --content-padding: 32px;
+  --card-radius: 16px;
+  --button-height: 46px;
+  --input-height: 46px;
+  --font-family: 'Noto Sans Thai', sans-serif;
+  --shadow-sm: 0 2px 6px rgba(20, 40, 30, 0.04);
+  --shadow-card: 0 4px 16px rgba(20, 40, 30, 0.05);
+  --shadow-hover: 0 8px 24px rgba(20, 40, 30, 0.08);
+}

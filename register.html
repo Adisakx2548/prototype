@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมัครสมาชิก | Bottle2Cash</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-card">
+      <!-- Brand Logo -->
+      <div class="auth-brand">
+        <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon">
+        <span class="auth-brand-name">Bottle2Cash</span>
+        <span class="auth-brand-desc">ระบบแลกขวดพลาสติกและสะสมคะแนน</span>
+      </div>
+
+      <!-- ===== REGISTER SECTION ===== -->
+      <div id="register-form" class="auth-form-section active">
+        <h1 class="auth-heading">สมัครสมาชิก</h1>
+        <p class="auth-subtitle">กรอกข้อมูลเพื่อสร้างบัญชีใหม่</p>
+
+        <form onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label for="reg-name" class="form-label">ชื่อ - นามสกุล</label>
+            <input type="text" id="reg-name" class="form-input" placeholder="เช่น สมชาย สายเขียว" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="reg-username" class="form-label">ชื่อผู้ใช้</label>
+            <input type="text" id="reg-username" class="form-input" placeholder="ตั้งชื่อผู้ใช้ของคุณ" required autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password" class="form-label">รหัสผ่าน</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="reg-password" class="form-input" placeholder="อย่างน้อย 6 ตัวอักษร" required autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('reg-password', this)" title="แสดง/ซ่อนรหัสผ่าน" aria-label="แสดง/ซ่อนรหัสผ่าน">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-confirm-password" class="form-label">ยืนยันรหัสผ่าน</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="reg-confirm-password" class="form-input" placeholder="กรอกรหัสผ่านอีกครั้ง" required autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('reg-confirm-password', this)" title="แสดง/ซ่อนรหัสผ่าน" aria-label="แสดง/ซ่อนรหัสผ่าน">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+            <div id="password-error" class="auth-error-msg"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">สมัครสมาชิก</button>
+        </form>
+
+        <p class="auth-switch-text">
+          มีบัญชีอยู่แล้วใช่หรือไม่? <a href="index.html">เข้าสู่ระบบ</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

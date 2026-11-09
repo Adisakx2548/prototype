@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบสแกนและตรวจสอบคูปองร้านค้า | Bottle2Cash</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/store.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- HTML5 QR Code Scanner Library -->
+  <script src="js/html5-qrcode.min.js"></script>
+
+  <!-- Store Auth Guard (checks session & role) -->
+  <script src="js/store-auth.js"></script>
+</head>
+<body class="store-body">
+  <!-- Mobile Sticky Top Navigation Bar -->
+  <nav class="store-mobile-nav">
+    <div class="store-mobile-brand">
+      <div class="store-mobile-logo-box">
+        <img src="assets/logo.svg" alt="Bottle2Cash Logo">
+      </div>
+      <div class="store-mobile-info">
+        <span class="store-mobile-title" id="storeMobileTitle">ระบบสแกนคูปอง</span>
+        <span class="store-mobile-handle" id="storeMobileHandle">@shopict</span>
+      </div>
+    </div>
+    <button type="button" class="btn-store-logout-mobile" onclick="confirmStoreLogout()" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+      <i data-lucide="log-out" style="width: 17px; height: 17px;"></i>
+      <span>ออกจากระบบ</span>
+    </button>
+  </nav>
+
+  <div class="store-container">
+    
+    <!-- 1. Header Card -->
+    <header class="store-card store-header-card">
+      <div class="store-header-left">
+        <div class="store-logo-box">
+          <img src="assets/logo.svg" alt="Bottle2Cash Logo">
+        </div>
+        <div class="store-header-info">
+          <div class="store-header-badges">
+            <span class="store-pill-badge primary">ระบบตรวจสอบคูปองร้านค้า</span>
+            <span class="store-pill-badge" id="storeHeaderHandle">@shopict</span>
+          </div>
+          <h1 class="store-header-title" id="storeHeaderTitle">ระบบสแกนและตรวจสอบคูปองร้านค้า</h1>
+          <p class="store-header-subtitle" id="storeHeaderSubtitle">เครื่องดื่มและเบเกอรี่ · ระบบตรวจสอบสิทธิ์ ICT</p>
+        </div>
+      </div>
+      <button type="button" class="btn-store-logout" onclick="confirmStoreLogout()" aria-label="ออกจากระบบ">
+        <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+        <span>ออกจากระบบ</span>
+      </button>
+    </header>
+
+    <!-- 2. Action Card: Camera Scan -->
+    <section class="store-card store-action-card">
+      <div class="store-action-left">
+        <div class="store-icon-square">
+          <i data-lucide="layout-grid" style="width: 22px; height: 22px;"></i>
+        </div>
+        <div class="store-action-text">
+          <h2>สแกนคิวอาร์โค้ดด้วยกล้อง</h2>
+          <p>เปิดกล้องเพื่อสแกนคิวอาร์โค้ดจากหน้าจอนิสิต</p>
+        </div>
+      </div>
+      <button type="button" class="btn-camera-scan" onclick="openCameraScanModal()">
+        <i data-lucide="camera" style="width: 18px; height: 18px;"></i>
+        <span>เปิดกล้องสแกน</span>
+      </button>
+    </section>
+
+    <!-- 3. Input & Search Card -->
+    <section class="store-card store-input-card">
+      <div class="store-input-header">
+        <i data-lucide="scan-line" style="width: 22px; height: 22px; color: var(--color-text);"></i>
+        <h2>กรอกรหัสคูปองหรือสแกนคูปอง</h2>
+      </div>
+      <div class="store-search-row">
+        <input type="text" id="couponCodeInput" class="store-search-input" placeholder="เช่น UP-ABC12345" autocomplete="off" onkeydown="if(event.key==='Enter') handleCheckCoupon()">
+        <button type="button" class="btn-search-coupon" onclick="handleCheckCoupon()">
+          <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+          <span>ตรวจสอบคูปอง</span>
+        </button>
+      </div>
+
+      <!-- Coupon Check Result Panel -->
+      <div id="couponResultContainer" class="coupon-result-container"></div>
+    </section>
+
+    <!-- 4. History Table Card -->
+    <section class="store-card store-history-card">
+      <div class="store-history-header">
+        <div class="store-history-title-group">
+          <div class="store-icon-square" style="width: 36px; height: 36px;">
+            <i data-lucide="check-square" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div>
+            <h2>บันทึกประวัติการรับคูปอง ณ ร้านค้านี้</h2>
+            <p>รายการคูปองส่วนลดที่ลูกค้านำมาใช้สิทธิ์และได้มีการยืนยันความถูกต้องแล้ว</p>
+          </div>
+        </div>
+        <div class="store-count-badge" id="storeHistoryCount">ยืนยันแล้ว 0 รายการ</div>
+      </div>
+
+      <!-- Table Container -->
+      <div id="storeTableContainer" class="store-table-container" style="display: none;">
+        <table class="store-table">
+          <thead>
+            <tr>
+              <th>วันเวลาที่ยืนยัน</th>
+              <th>รหัสคูปอง</th>
+              <th>รายการสิทธิประโยชน์</th>
+              <th>รหัสนิสิต</th>
+              <th>ผลการตรวจสอบ</th>
+            </tr>
+          </thead>
+          <tbody id="storeHistoryTableBody">
+            <!-- Data will be populated by store.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="storeHistoryEmptyState" class="store-empty-state">
+        <i data-lucide="inbox" class="store-empty-icon"></i>
+        <span class="store-empty-text">ยังไม่มีประวัติการรับสิทธิ์คูปองที่ร้านค้านี้</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Real Camera Scan Modal -->
+  <div id="cameraScanModal" class="modal-overlay" onclick="if(event.target===this) closeCameraScanModal()">
+    <div class="modal-dialog" style="max-width: 500px; background: #FFFFFF; border-radius: 18px; overflow: hidden;">
+      <div class="modal-header" style="display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--color-border);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <i data-lucide="camera" style="width: 20px; height: 20px; color: var(--color-primary);"></i>
+          <h3 class="modal-title" style="margin: 0; font-size: 17px; font-weight: 700;">สแกนคิวอาร์โค้ดด้วยกล้อง</h3>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeCameraScanModal()" aria-label="ปิด" style="background: none; border: none; cursor: pointer; color: var(--color-text-muted);">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" style="padding: 20px 24px; text-align: center;">
+        <div class="qr-scanner-wrapper">
+          <div id="qr-camera-viewport"></div>
+        </div>
+
+        <div id="scannerStatusIndicator" class="scanner-status-indicator active">
+          <i data-lucide="video" style="width: 16px; height: 16px;"></i>
+          <span id="scannerStatusText">กำลังเชื่อมต่อกล้อง...</span>
+        </div>
+      </div>
+      <div class="modal-footer" style="padding: 16px 24px; border-top: 1px solid var(--color-border); display: flex; justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary" onclick="closeCameraScanModal()" style="border-radius: 20px; padding: 8px 22px;">
+          <span>ยกเลิก</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Store In-App Logout Confirmation Modal -->
+  <div id="store-logout-modal" class="modal-overlay" onclick="if(event.target===this) closeStoreLogoutModal()">
+    <div class="modal-dialog" style="max-width: 400px; text-align: center; border-radius: 18px; padding: 28px 24px;">
+      <div style="width: 54px; height: 54px; border-radius: 50%; background-color: #FEE2E2; color: #DC2626; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <i data-lucide="log-out" style="width: 26px; height: 26px;"></i>
+      </div>
+      <h3 style="font-size: 18px; font-weight: 700; color: #1F2937; margin-bottom: 8px;">ยืนยันการออกจากระบบ</h3>
+      <p style="font-size: 14px; color: #6B7280; line-height: 1.5; margin-bottom: 24px;">คุณต้องการออกจากระบบสแกนและตรวจสอบคูปองร้านค้าใช่หรือไม่?</p>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button type="button" class="btn btn-secondary" onclick="closeStoreLogoutModal()" style="flex: 1; border-radius: 20px; padding: 10px 16px;">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" onclick="processStoreLogout()" style="flex: 1; border-radius: 20px; padding: 10px 16px; background-color: #DC2626; border-color: #DC2626; color: #FFFFFF;">ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Store Logic Controller -->
+  <script src="js/store.js"></script>
+</body>
+</html>

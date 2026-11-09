@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เครื่องมือจำลองหน้าจอมือถือ | Bottle2Cash</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-workspace: #0B1120;
+      --bg-panel: #1E293B;
+      --bg-panel-light: #334155;
+      --border-color: #334155;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --color-primary: #087F5B;
+      --color-primary-light: #0CA678;
+      --color-accent: #38BDF8;
+
+      /* Device initial dimensions */
+      --device-width: 393px;
+      --device-height: 852px;
+      --device-radius: 50px;
+      --device-scale: 0.9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-workspace);
+      color: var(--text-main);
+      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Control Bar */
+    .simulator-topbar {
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      z-index: 100;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-sim {
+      font-size: 11px;
+      background-color: rgba(8, 127, 91, 0.25);
+      color: #20C997;
+      border: 1px solid rgba(32, 201, 151, 0.4);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* Device Presets */
+    .controls-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(15, 23, 42, 0.6);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .device-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .device-btn:hover {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .device-btn.active {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(8, 127, 91, 0.4);
+    }
+
+    /* Action buttons on the right */
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-icon-btn {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-panel-light);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .action-icon-btn:hover {
+      background-color: #475569;
+      color: #FFFFFF;
+    }
+
+    .scale-select {
+      height: 38px;
+      background-color: var(--bg-panel-light);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      color: #FFFFFF;
+      padding: 0 12px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Secondary Quick Page Switcher Bar */
+    .simulator-pages-bar {
+      background-color: #0F172A;
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-color) transparent;
+    }
+
+    .pages-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .pages-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .page-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(30, 41, 59, 0.8);
+      border: 1px solid #334155;
+      color: #CBD5E1;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .page-pill:hover {
+      background-color: #334155;
+      color: #FFFFFF;
+      border-color: #475569;
+    }
+
+    .page-pill.active {
+      background-color: #087F5B;
+      color: #FFFFFF;
+      border-color: #0CA678;
+      font-weight: 600;
+    }
+
+    .page-pill.store-pill.active {
+      background-color: #0284C7;
+      border-color: #38BDF8;
+    }
+
+    .page-pill.admin-pill.active {
+      background-color: #4B5563;
+      border-color: #9CA3AF;
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 20px;
+      background-color: #334155;
+      flex-shrink: 0;
+    }
+
+    /* Studio Workspace */
+    .simulator-workspace {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 60px;
+      position: relative;
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        radial-gradient(rgba(8, 127, 91, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Outer Device Chassis (Metallic / Glass Frame) */
+    .device-chassis {
+      position: relative;
+      width: var(--device-width);
+      height: var(--device-height);
+      transform: scale(var(--device-scale));
+      transform-origin: center top;
+      background: #111827;
+      border-radius: var(--device-radius);
+      padding: 12px;
+      box-shadow: 
+        0 0 0 3px #374151,
+        0 0 0 6px #1F2937,
+        0 25px 60px rgba(0, 0, 0, 0.8),
+        0 10px 25px rgba(0, 0, 0, 0.6);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Screen Bezel & Container */
+    .device-screen-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #FFFFFF;
+      border-radius: calc(var(--device-radius) - 10px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Dynamic Island / Top Notch */
+    .device-notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 124px;
+      height: 32px;
+      background-color: #000000;
+      border-radius: 20px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .notch-camera {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #1E3A8A 0%, #0F172A 70%, #000000 100%);
+      border: 1px solid #1E293B;
+    }
+
+    .notch-sensor {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #111827;
+    }
+
+    /* Device Status Bar */
+    .device-status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      padding: 10px 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 990;
+      color: #0F172A;
+      font-size: 13px;
+      font-weight: 600;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.85), transparent);
+    }
+
+    .status-time {
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: -0.2px;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-icons i {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* App Iframe Viewport */
+    .device-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background-color: #FFFFFF;
+      flex: 1;
+      padding-top: 40px; /* Space for status bar */
+    }
+
+    /* Bottom Home Indicator Bar */
+    .device-home-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 5px;
+      background-color: rgba(0, 0, 0, 0.4);
+      border-radius: 4px;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    /* Device Buttons on Outer Chassis */
+    .chassis-btn-power {
+      position: absolute;
+      right: -8px;
+      top: 180px;
+      width: 4px;
+      height: 60px;
+      background: #4B5563;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .chassis-btn-vol-up {
+      position: absolute;
+      left: -8px;
+      top: 150px;
+      width: 4px;
+      height: 48px;
+      background: #4B5563;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .chassis-btn-vol-down {
+      position: absolute;
+      left: -8px;
+      top: 215px;
+      width: 4px;
+      height: 48px;
+      background: #4B5563;
+      border-radius: 4px 0 0 4px;
+    }
+
+    /* Footer Info */
+    .simulator-footer {
+      text-align: center;
+      padding: 16px;
+      color: #64748B;
+      font-size: 13px;
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-panel);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar: Controls & Presets -->
+  <header class="simulator-topbar">
+    <div class="brand-group">
+      <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-logo">
+      <div class="brand-title">
+        <span>Bottle2Cash</span>
+        <span class="badge-sim">เครื่องมือทดสอบมือถือ</span>
+      </div>
+    </div>
+
+    <!-- Device Presets Switcher -->
+    <div class="controls-center">
+      <button type="button" class="device-btn active" onclick="setDevicePreset('iphone15', this)">
+        <i data-lucide="smartphone" style="width: 16px; height: 16px;"></i>
+        <span>iPhone 15 (393 × 852)</span>
+      </button>
+      <button type="button" class="device-btn" onclick="setDevicePreset('galaxy', this)">
+        <i data-lucide="smartphone" style="width: 16px; height: 16px;"></i>
+        <span>Galaxy S24 (412 × 915)</span>
+      </button>
+      <button type="button" class="device-btn" onclick="setDevicePreset('iphonese', this)">
+        <i data-lucide="smartphone" style="width: 16px; height: 16px;"></i>
+        <span>จอเล็ก 375px (375 × 667)</span>
+      </button>
+      <button type="button" class="device-btn" onclick="setDevicePreset('ipad', this)">
+        <i data-lucide="tablet" style="width: 16px; height: 16px;"></i>
+        <span>แท็บเล็ต (768 × 1024)</span>
+      </button>
+    </div>
+
+    <!-- Utility Actions -->
+    <div class="controls-right">
+      <button type="button" class="action-icon-btn" onclick="rotateDevice()" title="หมุนหน้าจอ (แนวนอน / แนวตั้ง)" aria-label="หมุนหน้าจอ">
+        <i data-lucide="rotate-cw" style="width: 18px; height: 18px;"></i>
+      </button>
+
+      <button type="button" class="action-icon-btn" onclick="reloadIframe()" title="รีเฟรชหน้าจอในเครื่องจำลอง" aria-label="รีเฟรช">
+        <i data-lucide="refresh-cw" style="width: 18px; height: 18px;"></i>
+      </button>
+
+      <button type="button" class="action-icon-btn" onclick="openCurrentInNewTab()" title="เปิดหน้านี้ในแท็บเบราว์เซอร์ใหม่" aria-label="เปิดในแท็บใหม่">
+        <i data-lucide="external-link" style="width: 18px; height: 18px;"></i>
+      </button>
+
+      <select class="scale-select" onchange="setScale(this.value)" aria-label="ปรับขนาดย่อ/ขยาย">
+        <option value="1">ขนาด 100%</option>
+        <option value="0.9" selected>ขนาด 90%</option>
+        <option value="0.8">ขนาด 80%</option>
+        <option value="0.75">ขนาด 75%</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Secondary Bar: Page Navigation Shortcuts -->
+  <nav class="simulator-pages-bar">
+    <div class="pages-group-label">
+      <i data-lucide="graduation-cap" style="width: 15px; height: 15px; color: var(--color-primary-light);"></i>
+      <span>ฝั่งนิสิต</span>
+    </div>
+    <div class="pages-pill-group">
+      <button type="button" class="page-pill active" onclick="navigateFrame('dashboard.html', this)">
+        <i data-lucide="home" style="width: 14px; height: 14px;"></i>
+        <span>หน้าหลัก</span>
+      </button>
+      <button type="button" class="page-pill" onclick="navigateFrame('connect.html', this)">
+        <i data-lucide="qr-code" style="width: 14px; height: 14px;"></i>
+        <span>เชื่อมต่อตู้</span>
+      </button>
+      <button type="button" class="page-pill" onclick="navigateFrame('rewards.html', this)">
+        <i data-lucide="gift" style="width: 14px; height: 14px;"></i>
+        <span>แลกรางวัล</span>
+      </button>
+      <button type="button" class="page-pill" onclick="navigateFrame('history.html', this)">
+        <i data-lucide="history" style="width: 14px; height: 14px;"></i>
+        <span>ประวัติแต้ม</span>
+      </button>
+      <button type="button" class="page-pill" onclick="navigateFrame('profile.html', this)">
+        <i data-lucide="user" style="width: 14px; height: 14px;"></i>
+        <span>โปรไฟล์</span>
+      </button>
+      <button type="button" class="page-pill" onclick="navigateFrame('index.html', this)">
+        <i data-lucide="log-in" style="width: 14px; height: 14px;"></i>
+        <span>หน้าเข้าสู่ระบบ</span>
+      </button>
+    </div>
+
+    <div class="divider-v"></div>
+
+    <div class="pages-group-label">
+      <i data-lucide="store" style="width: 15px; height: 15px; color: #38BDF8;"></i>
+      <span>ฝั่งร้านค้า</span>
+    </div>
+    <div class="pages-pill-group">
+      <button type="button" class="page-pill store-pill" onclick="navigateFrame('store.html', this)">
+        <i data-lucide="scan" style="width: 14px; height: 14px;"></i>
+        <span>สแกนคูปอง</span>
+      </button>
+      <button type="button" class="page-pill store-pill" onclick="navigateFrame('store-login.html', this)">
+        <i data-lucide="log-in" style="width: 14px; height: 14px;"></i>
+        <span>ล็อกอินร้านค้า</span>
+      </button>
+    </div>
+
+    <div class="divider-v"></div>
+
+    <div class="pages-group-label">
+      <i data-lucide="shield-check" style="width: 15px; height: 15px; color: #94A3B8;"></i>
+      <span>ผู้ดูแลระบบ</span>
+    </div>
+    <div class="pages-pill-group">
+      <button type="button" class="page-pill admin-pill" onclick="navigateFrame('admin-dashboard.html', this)">
+        <i data-lucide="layout-grid" style="width: 14px; height: 14px;"></i>
+        <span>ภาพรวมแอดมิน</span>
+      </button>
+      <button type="button" class="page-pill admin-pill" onclick="navigateFrame('admin-login.html', this)">
+        <i data-lucide="log-in" style="width: 14px; height: 14px;"></i>
+        <span>ล็อกอินแอดมิน</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Central Workspace: Realistic Phone Frame -->
+  <main class="simulator-workspace">
+    <div class="device-chassis" id="deviceChassis">
+      <!-- Outer Buttons -->
+      <div class="chassis-btn-power"></div>
+      <div class="chassis-btn-vol-up"></div>
+      <div class="chassis-btn-vol-down"></div>
+
+      <!-- Screen Container -->
+      <div class="device-screen-container">
+        <!-- Dynamic Island -->
+        <div class="device-notch" id="deviceNotch">
+          <div class="notch-sensor"></div>
+          <div class="notch-camera"></div>
+        </div>
+
+        <!-- In-Device Status Bar -->
+        <div class="device-status-bar">
+          <span class="status-time" id="statusClock">09:41</span>
+          <div class="status-icons">
+            <i data-lucide="signal"></i>
+            <i data-lucide="wifi"></i>
+            <i data-lucide="battery-medium"></i>
+          </div>
+        </div>
+
+        <!-- Embedded WebApp Iframe -->
+        <iframe src="dashboard.html" id="previewIframe" class="device-iframe" title="มุมมองจำลองหน้าจอมือถือ"></iframe>
+
+        <!-- Bottom Home Indicator -->
+        <div class="device-home-bar" id="deviceHomeBar"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="simulator-footer">
+    <span>Bottle2Cash — เครื่องมือจำลองหน้าจอมือถือและทดสอบระบบสัมผัส (ทดสอบ Bottom Nav Bar, สแกนกล้อง, และเลย์เอาต์ Responsive)</span>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      updateClock();
+      setInterval(updateClock, 1000);
+    });
+
+    // Real-time Clock
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const clockEl = document.getElementById('statusClock');
+      if (clockEl) clockEl.textContent = `${hours}:${minutes}`;
+    }
+
+    // Device Presets Definition
+    const PRESETS = {
+      iphone15: { width: 393, height: 852, radius: 50, notch: true },
+      galaxy: { width: 412, height: 915, radius: 44, notch: false },
+      iphonese: { width: 375, height: 667, radius: 36, notch: false },
+      ipad: { width: 768, height: 1024, radius: 28, notch: false }
+    };
+
+    let currentPreset = 'iphone15';
+    let isLandscape = false;
+
+    function setDevicePreset(presetKey, btnElement) {
+      currentPreset = presetKey;
+      const preset = PRESETS[presetKey];
+      if (!preset) return;
+
+      document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      applyDimensions();
+    }
+
+    function applyDimensions() {
+      const preset = PRESETS[currentPreset];
+      const chassis = document.getElementById('deviceChassis');
+      const notch = document.getElementById('deviceNotch');
+
+      let w = preset.width;
+      let h = preset.height;
+
+      if (isLandscape) {
+        const temp = w;
+        w = h;
+        h = temp;
+      }
+
+      chassis.style.setProperty('--device-width', w + 'px');
+      chassis.style.setProperty('--device-height', h + 'px');
+      chassis.style.setProperty('--device-radius', preset.radius + 'px');
+
+      if (preset.notch && !isLandscape) {
+        notch.style.display = 'flex';
+      } else {
+        notch.style.display = 'none';
+      }
+    }
+
+    // Rotate Device
+    function rotateDevice() {
+      isLandscape = !isLandscape;
+      applyDimensions();
+    }
+
+    // Set Viewport Scale
+    function setScale(scaleValue) {
+      const chassis = document.getElementById('deviceChassis');
+      chassis.style.setProperty('--device-scale', scaleValue);
+    }
+
+    // Navigate Iframe
+    function navigateFrame(targetUrl, pillElement) {
+      const iframe = document.getElementById('previewIframe');
+      if (iframe) {
+        iframe.src = targetUrl;
+      }
+
+      document.querySelectorAll('.page-pill').forEach(p => p.classList.remove('active'));
+      if (pillElement) {
+        pillElement.classList.add('active');
+      }
+    }
+
+    // Reload Iframe
+    function reloadIframe() {
+      const iframe = document.getElementById('previewIframe');
+      if (iframe) {
+        iframe.src = iframe.src;
+      }
+    }
+
+    // Open in New Tab
+    function openCurrentInNewTab() {
+      const iframe = document.getElementById('previewIframe');
+      const currentUrl = iframe ? iframe.src : 'dashboard.html';
+      window.open(currentUrl, '_blank');
+    }
+
+    // Track navigation inside iframe
+    const iframe = document.getElementById('previewIframe');
+    iframe.addEventListener('load', () => {
+      try {
+        const currentPath = iframe.contentWindow.location.pathname.split('/').pop() || 'dashboard.html';
+        document.querySelectorAll('.page-pill').forEach(pill => {
+          const onclickAttr = pill.getAttribute('onclick') || '';
+          if (onclickAttr.includes(currentPath)) {
+            pill.classList.add('active');
+          } else {
+            pill.classList.remove('active');
+          }
+        });
+      } catch (e) {
+        // Cross-origin fallback
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ | Bottle2Cash</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Store Auth Guard & Logic -->
+  <script src="js/store-auth.js"></script>
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-card">
+      <!-- Brand Logo -->
+      <div class="auth-brand">
+        <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon">
+        <span class="auth-brand-name">Bottle2Cash</span>
+        <span class="auth-brand-desc">ระบบแลกขวดพลาสติกและสะสมคะแนน</span>
+      </div>
+
+      <div class="auth-form-section active">
+        <!-- Title and Subtitle without mentioning 'สำหรับร้านค้า' -->
+        <h1 class="auth-heading">ยินดีต้อนรับ</h1>
+        <p class="auth-subtitle">กรุณากรอกข้อมูลเพื่อเข้าสู่ระบบ</p>
+
+        <!-- Login Form with ONLY username and password -->
+        <form id="storeLoginForm" onsubmit="handleStoreFormSubmit(event)">
+          <div class="form-group">
+            <label for="store-username" class="form-label">ชื่อผู้ใช้</label>
+            <input type="text" id="store-username" class="form-input" placeholder="กรอกชื่อผู้ใช้ของคุณ" value="shopict" required autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label for="store-password" class="form-label">รหัสผ่าน</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="store-password" class="form-input" placeholder="••••••••" value="123456" required autocomplete="current-password">
+              <button type="button" class="password-toggle-btn" onclick="toggleStorePasswordVisibility()" title="แสดงหรือซ่อนรหัสผ่าน" aria-label="แสดงหรือซ่อนรหัสผ่าน">
+                <i data-lucide="eye" id="store-toggle-icon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Error Alert Box -->
+          <div id="store-error" class="auth-error-msg" style="margin-bottom: 14px; display: none;"></div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="store-submit-btn" class="btn btn-primary btn-full" style="height: 46px; font-size: 15px;">
+            <i data-lucide="log-in" style="width: 18px; height: 18px;"></i>
+            <span>เข้าสู่ระบบ</span>
+          </button>
+        </form>
+
+        <!-- Subtle Back Link -->
+        <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--color-border); text-align: center;">
+          <a href="index.html" class="auth-toggle-link" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13px; color: var(--color-text-muted);">
+            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+            <span>กลับสู่หน้าหลักระบบ</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+
+    function toggleStorePasswordVisibility() {
+      const input = document.getElementById('store-password');
+      const icon = document.getElementById('store-toggle-icon');
+      if (!input || !icon) return;
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        input.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+      }
+      lucide.createIcons();
+    }
+
+    async function handleStoreFormSubmit(e) {
+      e.preventDefault();
+      const usernameInput = document.getElementById('store-username');
+      const passwordInput = document.getElementById('store-password');
+      const errorBox = document.getElementById('store-error');
+      const submitBtn = document.getElementById('store-submit-btn');
+
+      errorBox.style.display = 'none';
+      errorBox.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>กำลังเข้าสู่ระบบ...</span>';
+
+      try {
+        const result = await processStoreLogin(usernameInput.value, passwordInput.value);
+        if (result.success) {
+          // นำผู้ใช้ไปยังหน้าหลักของร้านค้าโดยอัตโนมัติ
+          window.location.replace('store.html');
+        } else {
+          errorBox.textContent = result.message;
+          errorBox.style.display = 'block';
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i data-lucide="log-in" style="width: 18px; height: 18px;"></i> <span>เข้าสู่ระบบ</span>';
+          lucide.createIcons();
+        }
+      } catch (err) {
+        errorBox.textContent = 'เกิดข้อผิดพลาดในการเชื่อมต่อระบบ กรุณาลองใหม่อีกครั้ง';
+        errorBox.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i data-lucide="log-in" style="width: 18px; height: 18px;"></i> <span>เข้าสู่ระบบ</span>';
+        lucide.createIcons();
+      }
+    }
+  </script>
+</body>
+</html>

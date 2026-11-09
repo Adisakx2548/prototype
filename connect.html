@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เชื่อมต่อตู้รีไซเคิลอัตโนมัติ | Bottle2Cash</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/connect.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon">
+          <div class="brand-info">
+            <span class="brand-name">Bottle2Cash</span>
+            <span class="brand-desc">ระบบแลกขวดพลาสติกและสะสมคะแนน</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item">
+            <i data-lucide="home"></i>
+            <span>หน้าหลัก</span>
+          </a>
+          <a href="connect.html" class="nav-item active">
+            <i data-lucide="qr-code"></i>
+            <span>เชื่อมต่อตู้</span>
+          </a>
+          <a href="history.html" class="nav-item">
+            <i data-lucide="history"></i>
+            <span>ประวัติ</span>
+          </a>
+          <a href="rewards.html" class="nav-item">
+            <i data-lucide="gift"></i>
+            <span>แลกรางวัล & คูปอง</span>
+          </a>
+          <a href="profile.html" class="nav-item">
+            <i data-lucide="user-round"></i>
+            <span>โปรไฟล์</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-box">
+          <a href="profile.html" class="user-profile-link">
+            <div class="user-avatar-sm">
+              <i data-lucide="user-round"></i>
+            </div>
+            <div class="user-details">
+              <span class="user-name-sm">ฟิโลโฟก</span>
+              <span class="user-role-sm">รหัส 67021332</span>
+            </div>
+          </a>
+          <button type="button" class="btn-logout-icon" onclick="confirmLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Mobile Topbar -->
+      <!-- Mobile Topbar -->
+      <div class="mobile-topbar">
+        <div class="mobile-brand">
+          <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon" style="width: 28px; height: 28px;">
+          <span class="mobile-brand-title">Bottle2Cash</span>
+        </div>
+        <button type="button" class="btn-logout-icon" onclick="confirmLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+          <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="content-inner">
+        <!-- Page Header -->
+        <header class="page-header">
+          <div class="page-title-group">
+            <h1>
+              <i data-lucide="qr-code"></i>
+              <span>เชื่อมต่อเครื่องรีไซเคิลอัตโนมัติ</span>
+            </h1>
+            <p class="page-subtitle">สแกน QR Code เพื่อเชื่อมต่อและเริ่มใช้งานกับเครื่องรีไซเคิลของโครงการ</p>
+          </div>
+        </header>
+
+        <!-- 2 Column Layout -->
+        <div class="connect-grid">
+          <!-- Left: Scanner Viewport -->
+          <div class="card scanner-card">
+            <div class="scanner-header">
+              <div class="scanner-title-group">
+                <h2 class="card-title">
+                  <i data-lucide="scan"></i>
+                  <span>สแกน QR Code ที่หน้าตู้</span>
+                </h2>
+                <span class="scanner-subtext">ใช้กล้องของคุณสแกน QR Code บนหน้าจอเครื่องรีไซเคิล</span>
+              </div>
+              <span id="connectStatusBadge" class="badge badge-success">
+                <span class="badge-dot badge-dot-success"></span>
+                <span>พร้อมใช้งาน</span>
+              </span>
+            </div>
+
+            <div id="scannerViewport" class="scanner-viewport-box">
+              <!-- Idle View -->
+              <div id="scannerIdleView" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
+                <div class="qr-frame">
+                  <i data-lucide="qr-code" style="width: 72px; height: 72px;"></i>
+                </div>
+                <div id="scannerStatusText" class="scanner-status-text">ยังไม่ได้เชื่อมต่อกับเครื่อง</div>
+                <div id="scannerInstruction" class="scanner-instruction">กรุณาสแกน QR Code ที่หน้าตู้เพื่อเชื่อมต่อระบบ</div>
+              </div>
+
+              <!-- Real Camera Scanning View -->
+              <div id="scannerCameraView" style="display: none; width: 100%; flex-direction: column; align-items: center;">
+                <div class="camera-stream-wrapper">
+                  <!-- Live Camera Viewfinder Simulation Background -->
+                  <div id="cameraSimulationBg" class="camera-sim-bg">
+                    <div class="sim-grid-lines"></div>
+                    <div class="sim-scanner-box">
+                      <i data-lucide="qr-code" style="width: 44px; height: 44px; color: #51CF66; opacity: 0.9;"></i>
+                      <span class="sim-rvm-tag">RVM-01</span>
+                    </div>
+                  </div>
+
+                  <!-- Real Video Element (overlays simulation if camera stream is active) -->
+                  <video id="connectCameraVideo" autoplay playsinline muted style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;"></video>
+                  <canvas id="connectCaptureCanvas" style="display: none;"></canvas>
+
+                  <!-- Professional Viewfinder Reticle -->
+                  <div class="camera-target-reticle" style="z-index: 2;">
+                    <div class="reticle-corner top-left"></div>
+                    <div class="reticle-corner top-right"></div>
+                    <div class="reticle-corner bottom-left"></div>
+                    <div class="reticle-corner bottom-right"></div>
+                    <div class="reticle-scan-line"></div>
+                  </div>
+                </div>
+                <div class="scanner-status-text" style="margin-top: 12px; color: var(--color-primary); font-size: 15px;">กล้องพร้อมทำงาน</div>
+                <div class="scanner-instruction">ส่องกล้องไปที่หน้าจอเครื่อง แล้วกดปุ่มถ่ายภาพเพื่อเชื่อมต่อ</div>
+              </div>
+
+              <!-- Connected View -->
+              <div id="scannerConnectedView" style="display: none; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
+                <div class="qr-frame" style="background-color: var(--color-primary-soft); border-color: #B8EAD4; color: var(--color-primary);">
+                  <i data-lucide="circle-check" style="width: 72px; height: 72px;"></i>
+                </div>
+                <div id="connectedMachineTitle" class="scanner-status-text" style="color: var(--color-success); font-size: 16px;">เชื่อมต่อตู้สำเร็จ: ตู้ RVM อาคาร ICT</div>
+                <div class="scanner-instruction">คุณสามารถนำขวด PET สะอาดใส่ที่ช่องรับขวดของเครื่องได้ทันที</div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div id="connectActionButtons" style="display: flex; flex-direction: column; gap: 10px;">
+              <button type="button" id="btnScan" class="btn btn-primary btn-full" onclick="toggleCameraScan()">
+                <i data-lucide="camera"></i>
+                <span id="btnScanText">เปิดกล้องสแกน QR Code</span>
+              </button>
+            </div>
+
+            <div class="scanner-note">
+              <i data-lucide="info" style="width: 14px; height: 14px;"></i>
+              <span>เชื่อมต่อเพียงครั้งเดียวต่อการใช้งานแต่ละครั้ง</span>
+            </div>
+          </div>
+
+          <!-- Right: Instructions & Steps -->
+          <div class="card steps-card">
+            <div>
+              <h2 class="card-title">
+                <i data-lucide="info"></i>
+                <span>ขั้นตอนการเชื่อมต่อเครื่อง</span>
+              </h2>
+
+              <div class="steps-list">
+                <div class="step-item">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    <span class="step-title">สแกน QR Code ที่หน้าตู้</span>
+                    <span class="step-desc">เปิดกล้องในแอปและสแกน QR Code ที่แสดงบนหน้าจอเครื่องรีไซเคิล</span>
+                  </div>
+                </div>
+
+                <div class="step-item">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    <span class="step-title">เชื่อมต่อกับเครื่อง</span>
+                    <span class="step-desc">ระบบจะตรวจสอบและเชื่อมต่อกับเครื่องโดยอัตโนมัติ</span>
+                  </div>
+                </div>
+
+                <div class="step-item">
+                  <div class="step-number">3</div>
+                  <div class="step-content">
+                    <span class="step-title">เริ่มใช้งาน</span>
+                    <span class="step-desc">เมื่อเชื่อมต่อสำเร็จ คุณสามารถนำขวด PET ใส่ที่เครื่องได้ทันทีเพื่อรับคะแนนสะสม</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-notice-box">
+              <i data-lucide="info" style="width: 16px; height: 16px;"></i>
+              <span>หมายเหตุ: ควรอยู่ใกล้เครื่องรีไซเคิลขณะทำการเชื่อมต่อ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+      <!-- Mobile Bottom Navigation Bar (Student Portal) -->
+    <nav class="mobile-bottom-nav">
+      <a href="dashboard.html" class="bottom-nav-item">
+        <i data-lucide="home"></i>
+        <span>หน้าหลัก</span>
+      </a>
+      <a href="connect.html" class="bottom-nav-item">
+        <i data-lucide="qr-code"></i>
+        <span>เชื่อมต่อตู้</span>
+      </a>
+      <a href="rewards.html" class="bottom-nav-item">
+        <i data-lucide="gift"></i>
+        <span>แลกรางวัล</span>
+      </a>
+      <a href="history.html" class="bottom-nav-item">
+        <i data-lucide="history"></i>
+        <span>ประวัติ</span>
+      </a>
+      <a href="profile.html" class="bottom-nav-item">
+        <i data-lucide="user-round"></i>
+        <span>โปรไฟล์</span>
+      </a>
+    </nav>
+
+    <!-- Logout Confirmation Modal -->
+  <div id="logout-modal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i data-lucide="log-out"></i>
+          <span>ยืนยันการออกจากระบบ</span>
+        </h3>
+        <button type="button" class="modal-close-btn" onclick="closeLogoutModal()" aria-label="ปิด">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>คุณต้องการออกจากระบบ Bottle2Cash บนอุปกรณ์นี้ใช่หรือไม่?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeLogoutModal()">ยกเลิก</button>
+        <button type="button" class="btn btn-danger" onclick="executeLogout()">ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/html5-qrcode.min.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/connect.js"></script>
+</body>
+</html>

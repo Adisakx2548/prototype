@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จัดการคูปองและสิทธิประโยชน์ | Bottle2Cash ส่วนกลาง</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Admin Auth Guard -->
+  <script src="js/admin-auth.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay" onclick="toggleMobileAdminSidebar()"></div>
+
+    <!-- ===== ADMIN SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon">
+          <div class="brand-info">
+            <span class="brand-name">ผู้ดูแลระบบกลาง</span>
+            <span class="brand-desc">ระบบบริหารจัดการส่วนกลาง</span>
+          </div>
+          <button type="button" class="sidebar-mobile-close" onclick="toggleMobileAdminSidebar()" aria-label="ปิดเมนู" title="ปิดเมนู">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="admin-dashboard.html" class="nav-item">
+            <i data-lucide="layout-grid"></i>
+            <span>ภาพรวมระบบ</span>
+          </a>
+          <a href="admin-bottles.html" class="nav-item">
+            <i data-lucide="recycle"></i>
+            <span>ประเภทขวด & แต้ม</span>
+          </a>
+          <a href="admin-students.html" class="nav-item">
+            <i data-lucide="users"></i>
+            <span>จัดการนิสิต</span>
+          </a>
+          <a href="admin-stores.html" class="nav-item">
+            <i data-lucide="store"></i>
+            <span>จัดการร้านค้า</span>
+          </a>
+          <a href="admin-coupons.html" class="nav-item active">
+            <i data-lucide="ticket"></i>
+            <span>จัดการคูปอง</span>
+          </a>
+          <a href="admin-reports.html" class="nav-item">
+            <i data-lucide="file-text"></i>
+            <span>บันทึกธุรกรรม</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-box">
+          <div class="user-profile-link">
+            <div class="user-avatar-sm" style="background-color: var(--color-primary-soft); display: flex; align-items: center; justify-content: center; color: var(--color-primary);">
+              <i data-lucide="user" style="width: 20px; height: 20px;"></i>
+            </div>
+            <div class="user-details">
+              <span class="user-name-sm">ผู้ดูแลระบบ</span>
+              <span class="user-role-sm">ระดับผู้ดูแล</span>
+            </div>
+          </div>
+          <button type="button" class="btn-logout-icon logout-btn" onclick="confirmAdminLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+      <!-- Mobile Topbar with Menu Toggle and Logout Action -->
+      <div class="mobile-topbar">
+        <div class="mobile-topbar-left">
+          <button type="button" class="mobile-menu-toggle" onclick="toggleMobileAdminSidebar()" aria-label="เปิดเมนู" title="เปิดเมนู">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="mobile-brand">
+            <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon" style="width: 28px; height: 28px;">
+            <span class="mobile-brand-title" style="font-size: 15px; font-weight: 700; color: var(--color-primary);">ระบบส่วนกลาง</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout-icon" onclick="confirmAdminLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+          <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <!-- Header Row -->
+      <div class="admin-header-row">
+        <div>
+          <h1 class="admin-header-title">จัดการคูปองและสิทธิประโยชน์</h1>
+          <p class="admin-header-desc">จัดการคูปองส่วนลด ระยะเวลาใช้งาน และควบคุมสถานะการใช้งาน</p>
+        </div>
+        <button class="btn-wireframe" onclick="openAddCouponModal()">
+          <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+          <span>เพิ่มคูปองใหม่</span>
+        </button>
+      </div>
+
+      <!-- Coupons Card matching Wireframe admin-05-coupons.jpg -->
+      <div class="wireframe-table-card">
+        <div class="table-responsive">
+          <table class="admin-wireframe-table">
+            <thead>
+              <tr>
+                <th style="width: 90px;">รหัส</th>
+                <th>รายการคูปอง</th>
+                <th>ร้านค้าพันธมิตร</th>
+                <th>แต้มที่ใช้แลก</th>
+                <th>สถานะ</th>
+                <th style="text-align: right; width: 100px;">การจัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="coupons-table-body">
+              <!-- Empty by default as in wireframe admin-05-coupons.jpg -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State Container matching Wireframe -->
+        <div id="coupons-empty-state" class="table-empty-container" style="padding: 100px 20px;">
+          <!-- Custom outline ticket shape matching wireframe -->
+          <svg width="68" height="44" viewBox="0 0 68 44" fill="none" stroke="#2F3532" stroke-width="1.8" style="margin-bottom: 16px;">
+            <path d="M 4 4 L 38 4 A 8 8 0 0 1 38 20 A 8 8 0 0 1 38 36 L 4 36 A 6 6 0 0 1 4 4 Z" fill="none" style="display:none;"/>
+            <path d="M 4 4 h 60 a 4 4 0 0 1 4 4 v 6 a 8 8 0 0 0 0 16 v 6 a 4 4 0 0 1 -4 4 h -60 a 4 4 0 0 1 -4 -4 v -6 a 8 8 0 0 0 0 -16 v -6 a 4 4 0 0 1 4 -4 Z"/>
+            <line x1="22" y1="6" x2="22" y2="38" stroke-dasharray="4 3"/>
+          </svg>
+          <span class="table-empty-text" style="font-size: 17px;">ยังไม่มีข้อมูลคูปอง</span>
+          <span class="table-empty-subtext" style="font-size: 13.5px; margin-top: 4px;">กดปุ่ม “เพิ่มคูปองใหม่” เพื่อเริ่มสร้างคูปอง</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Coupon Modal -->
+  <div id="add-coupon-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+          <i data-lucide="ticket" style="width: 20px; height: 20px; color: #1F2937;"></i>
+          เพิ่มคูปองและสิทธิประโยชน์ใหม่
+        </h3>
+        <button class="modal-close-btn" onclick="closeModal('add-coupon-modal')" aria-label="ปิด">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreateCoupon(event)">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="coupon-name" class="form-label">ชื่อรายการคูปองส่วนลด</label>
+          <input type="text" id="coupon-name" class="form-input" placeholder="เช่น ส่วนลด 20 บาท Cafe Green Network" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="coupon-store" class="form-label">ร้านค้าพันธมิตร</label>
+          <select id="coupon-store" class="form-input" required>
+            <!-- Populated from Stores -->
+          </select>
+        </div>
+
+        <div class="admin-modal-row" style="margin-bottom: 20px;">
+          <div class="form-group">
+            <label for="coupon-points" class="form-label">แต้มที่ต้องใช้แลก (แต้ม)</label>
+            <input type="number" id="coupon-points" class="form-input" placeholder="50" min="1" max="10000" required>
+          </div>
+          <div class="form-group">
+            <label for="coupon-expiry" class="form-label">วันหมดอายุ</label>
+            <input type="text" id="coupon-expiry" class="form-input" placeholder="31 ธ.ค. 2569" required>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('add-coupon-modal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">สร้างคูปอง</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Coupon Modal -->
+  <div id="delete-coupon-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 420px; text-align: center;">
+      <div style="width: 52px; height: 52px; border-radius: 50%; background-color: #FFF5F5; color: #E03131; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <i data-lucide="trash-2" style="width: 26px; height: 26px;"></i>
+      </div>
+      <h3 style="font-size: 18px; font-weight: 700; color: #1F2937; margin-bottom: 8px;">ยืนยันการลบคูปอง</h3>
+      <p style="font-size: 14px; color: #6B7280; line-height: 1.5; margin-bottom: 20px;">
+        คุณต้องการลบคูปอง <strong id="delete-coupon-name" style="color: #1F2937;"></strong> ออกจากระบบใช่หรือไม่?
+      </p>
+      <input type="hidden" id="target-delete-coupon-id">
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button class="btn btn-secondary" onclick="closeModal('delete-coupon-modal')" style="flex: 1;">ยกเลิก</button>
+        <button class="btn-wireframe" onclick="executeDeleteCoupon()" style="flex: 1; border-color: #E03131; color: #E03131;">ยืนยันการลบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="admin-logout-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 400px; text-align: center;">
+      <div style="width: 52px; height: 52px; border-radius: 50%; background-color: #FFF5F5; color: #E03131; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <i data-lucide="log-out" style="width: 26px; height: 26px;"></i>
+      </div>
+      <h3 style="font-size: 18px; font-weight: 700; color: #1F2937; margin-bottom: 8px;">ยืนยันออกจากระบบผู้ดูแล</h3>
+      <p style="font-size: 14px; color: #6B7280; line-height: 1.5; margin-bottom: 24px;">คุณต้องการออกจากระบบบริหารจัดการส่วนกลางใช่หรือไม่?</p>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button class="btn btn-secondary" onclick="closeModal('admin-logout-modal')" style="flex: 1;">ยกเลิก</button>
+        <button class="btn-wireframe" onclick="handleAdminLogout()" style="flex: 1; border-color: #E03131; color: #E03131;">ยืนยันออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Admin JS -->
+  <script src="js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      highlightActiveAdminNav();
+      renderCouponsTable();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    function renderCouponsTable() {
+      const tbody = document.getElementById('coupons-table-body');
+      const emptyState = document.getElementById('coupons-empty-state');
+      if (!tbody || !emptyState) return;
+
+      const coupons = getCoupons();
+
+      if (coupons.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'flex';
+      } else {
+        emptyState.style.display = 'none';
+        tbody.innerHTML = coupons.map(c => `
+          <tr>
+            <td style="font-weight: 500; color: #1F2937;">${c.id}</td>
+            <td style="font-weight: 500; color: #1F2937;">${c.name}</td>
+            <td>${c.store}</td>
+            <td style="font-weight: 700; color: #1F2937;">${c.points.toLocaleString()} แต้ม</td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: #1F2937;">
+                <span style="width: 7px; height: 7px; border-radius: 50%; background-color: #1F2937; display: inline-block;"></span>
+                <span>เปิดให้แลก</span>
+              </div>
+            </td>
+            <td style="text-align: right;">
+              <button class="btn-table-pill btn-table-pill-danger" onclick="confirmDeleteCoupon('${c.id}', '${c.name}')">
+                <i data-lucide="trash-2"></i>
+                <span>ลบ</span>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openAddCouponModal() {
+      const select = document.getElementById('coupon-store');
+      const stores = getStores();
+      select.innerHTML = stores.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+      openModal('add-coupon-modal');
+    }
+
+    function handleCreateCoupon(event) {
+      event.preventDefault();
+      const name = document.getElementById('coupon-name').value;
+      const store = document.getElementById('coupon-store').value;
+      const points = document.getElementById('coupon-points').value;
+      const expiry = document.getElementById('coupon-expiry').value;
+
+      addCoupon({ name, store, points, expiry });
+      closeModal('add-coupon-modal');
+      event.target.reset();
+      renderCouponsTable();
+    }
+
+    function confirmDeleteCoupon(id, name) {
+      document.getElementById('target-delete-coupon-id').value = id;
+      document.getElementById('delete-coupon-name').textContent = name;
+      openModal('delete-coupon-modal');
+    }
+
+    function executeDeleteCoupon() {
+      const id = document.getElementById('target-delete-coupon-id').value;
+      if (id) {
+        deleteCoupon(id);
+        closeModal('delete-coupon-modal');
+        renderCouponsTable();
+      }
+    }
+  </script>
+</body>
+</html>

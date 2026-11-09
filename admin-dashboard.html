@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ภาพรวมระบบ | Bottle2Cash ส่วนกลาง</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Admin Auth Guard -->
+  <script src="js/admin-auth.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay" onclick="toggleMobileAdminSidebar()"></div>
+
+    <!-- ===== ADMIN SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon">
+          <div class="brand-info">
+            <span class="brand-name">ผู้ดูแลระบบกลาง</span>
+            <span class="brand-desc">ระบบบริหารจัดการส่วนกลาง</span>
+          </div>
+          <button type="button" class="sidebar-mobile-close" onclick="toggleMobileAdminSidebar()" aria-label="ปิดเมนู" title="ปิดเมนู">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="admin-dashboard.html" class="nav-item active">
+            <i data-lucide="layout-grid"></i>
+            <span>ภาพรวมระบบ</span>
+          </a>
+          <a href="admin-bottles.html" class="nav-item">
+            <i data-lucide="recycle"></i>
+            <span>ประเภทขวด & แต้ม</span>
+          </a>
+          <a href="admin-students.html" class="nav-item">
+            <i data-lucide="users"></i>
+            <span>จัดการนิสิต</span>
+          </a>
+          <a href="admin-stores.html" class="nav-item">
+            <i data-lucide="store"></i>
+            <span>จัดการร้านค้า</span>
+          </a>
+          <a href="admin-coupons.html" class="nav-item">
+            <i data-lucide="ticket"></i>
+            <span>จัดการคูปอง</span>
+          </a>
+          <a href="admin-reports.html" class="nav-item">
+            <i data-lucide="file-text"></i>
+            <span>บันทึกรายงาน</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-box">
+          <div class="user-profile-link">
+            <div class="user-avatar-sm" style="background-color: var(--color-primary-soft); display: flex; align-items: center; justify-content: center; color: var(--color-primary);">
+              <i data-lucide="user" style="width: 20px; height: 20px;"></i>
+            </div>
+            <div class="user-details">
+              <span class="user-name-sm">ผู้ดูแลระบบ</span>
+              <span class="user-role-sm">ระดับผู้ดูแล</span>
+            </div>
+          </div>
+          <button type="button" class="btn-logout-icon logout-btn" onclick="confirmAdminLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+      <!-- Mobile Topbar with Menu Toggle and Logout Action -->
+      <div class="mobile-topbar">
+        <div class="mobile-topbar-left">
+          <button type="button" class="mobile-menu-toggle" onclick="toggleMobileAdminSidebar()" aria-label="เปิดเมนู" title="เปิดเมนู">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="mobile-brand">
+            <img src="assets/logo.svg" alt="Bottle2Cash" class="brand-icon" style="width: 28px; height: 28px;">
+            <span class="mobile-brand-title" style="font-size: 15px; font-weight: 700; color: var(--color-primary);">ระบบส่วนกลาง</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout-icon" onclick="confirmAdminLogout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+          <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <!-- Header Row -->
+      <div class="admin-header-row">
+        <div>
+          <h1 class="admin-header-title">ภาพรวมระบบรีไซเคิลมหาวิทยาลัย</h1>
+          <p class="admin-header-desc">สรุปภาพรวมการรับคืนขวดพลาสติก, การสะสมคะแนน และผลกระทบต่อสิ่งแวดล้อม</p>
+        </div>
+        <button class="btn-wireframe" onclick="triggerSystemRefresh(this)">
+          <i data-lucide="rotate-cw" style="width: 16px; height: 16px;"></i>
+          <span>รีเฟรชข้อมูลระบบ</span>
+        </button>
+      </div>
+
+      <!-- 3 Summary Cards Grid -->
+      <div class="summary-grid">
+        <!-- Card 1: ขวดที่รับคืน -->
+        <div class="summary-card" style="border: 1.5px solid #E5E7EB; border-radius: 16px; box-shadow: none;">
+          <div>
+            <div class="summary-card-header" style="color: #1F2937; font-weight: 600;">
+              <i data-lucide="cylinder" style="width: 18px; height: 18px; color: #1F2937;"></i>
+              <span>ขวดที่รับคืน</span>
+            </div>
+            <div class="summary-card-body" style="align-items: center; margin: 16px 0 10px;">
+              <span class="summary-card-value" style="font-size: 38px; font-weight: 700; color: #1F2937;">3</span>
+              <div style="width: 32px; height: 60px; border: 1.5px solid #2F3532; border-radius: 8px 8px 12px 12px; position: relative;">
+                <div style="width: 14px; height: 8px; border: 1.5px solid #2F3532; border-bottom: none; border-radius: 3px 3px 0 0; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);"></div>
+              </div>
+            </div>
+          </div>
+          <div class="summary-card-sub" style="color: #6B7280; font-size: 13px;">ขวดทั้งหมดในระบบ</div>
+        </div>
+
+        <!-- Card 2: คะแนนที่เกิดขึ้นสะสม -->
+        <div class="summary-card" style="border: 1.5px solid #E5E7EB; border-radius: 16px; box-shadow: none;">
+          <div>
+            <div class="summary-card-header" style="color: #1F2937; font-weight: 600;">
+              <i data-lucide="recycle" style="width: 18px; height: 18px; color: #1F2937;"></i>
+              <span>คะแนนที่เกิดขึ้นสะสม</span>
+            </div>
+            <div class="summary-card-body" style="align-items: center; margin: 16px 0 10px;">
+              <span class="summary-card-value" style="font-size: 38px; font-weight: 700; color: #1F2937;">0</span>
+              <!-- Stacks of coins illustration matching wireframe -->
+              <svg class="card-graphic-coins" viewBox="0 0 60 50" fill="none" stroke="#2F3532" stroke-width="1.5">
+                <!-- Left Stack (2 coins) -->
+                <ellipse cx="20" cy="40" rx="14" ry="4.5" fill="#FFFFFF"/>
+                <path d="M6 40 v4 c0 2.5 6.3 4.5 14 4.5 s14 -2 14 -4.5 v-4"/>
+                <ellipse cx="20" cy="34" rx="14" ry="4.5" fill="#FFFFFF"/>
+                <!-- Right Taller Stack (3 coins) -->
+                <ellipse cx="44" cy="24" rx="13" ry="4.5" fill="#FFFFFF"/>
+                <path d="M31 24 v5 c0 2.5 5.8 4.5 13 4.5 s13 -2 13 -4.5 v-5"/>
+                <ellipse cx="44" cy="18" rx="13" ry="4.5" fill="#FFFFFF"/>
+                <path d="M31 18 v5 c0 2.5 5.8 4.5 13 4.5 s13 -2 13 -4.5 v-5"/>
+                <ellipse cx="44" cy="12" rx="13" ry="4.5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          </div>
+          <div class="summary-card-sub" style="color: #6B7280; font-size: 13px;">คะแนนทั้งหมดในระบบ</div>
+        </div>
+
+        <!-- Card 3: ปริมาณคาร์บอนไดออกไซด์ลดลง -->
+        <div class="summary-card" style="border: 1.5px solid #E5E7EB; border-radius: 16px; box-shadow: none;">
+          <div>
+            <div class="summary-card-header" style="color: #1F2937; font-weight: 600;">
+              <i data-lucide="leaf" style="width: 18px; height: 18px; color: #1F2937;"></i>
+              <span>ปริมาณคาร์บอนไดออกไซด์ลดลง</span>
+            </div>
+            <div class="summary-card-body" style="align-items: center; margin: 16px 0 10px;">
+              <span class="summary-card-value" style="font-size: 26px; font-weight: 700; color: #1F2937;">0.00 กิโลกรัม</span>
+              <!-- CO2 cloud with downward arrow illustration matching wireframe -->
+              <svg class="card-graphic-co2" viewBox="0 0 68 50" fill="none" stroke="#2F3532" stroke-width="1.5">
+                <path d="M12 36 A10 10 0 0 1 20 20 A14 14 0 0 1 44 18 A12 12 0 0 1 54 30 A8 8 0 0 1 50 36 Z" fill="#FFFFFF"/>
+                <text x="31" y="29" font-size="11" font-weight="700" fill="#2F3532" text-anchor="middle" font-family="Noto Sans Thai, sans-serif">CO<tspan dy="2" font-size="8">2</tspan></text>
+                <path d="M60 26 v14 m0 0 l-3 -3 m3 3 l3 -3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="summary-card-sub" style="color: #6B7280; font-size: 13px;">เทียบเท่าการลดการปล่อยก๊าซเรือนกระจก</div>
+        </div>
+      </div>
+
+      <!-- Middle Grid: 7-Day Trend + Bottle Proportion Donut -->
+      <div class="dashboard-grid" style="margin-bottom: 24px;">
+        <!-- Left: 7-Day Trend -->
+        <div class="wireframe-table-card">
+          <div class="card-header-row" style="margin-bottom: 16px;">
+            <div>
+              <h2 class="card-title" style="font-size: 16px; font-weight: 700; color: #1F2937; gap: 8px;">
+                <i data-lucide="trending-up" style="width: 20px; height: 20px; color: #1F2937;"></i>
+                แนวโน้มการรับคืนขวด 7 วันล่าสุด
+              </h2>
+              <p style="font-size: 12.5px; color: #6B7280; margin-top: 3px;">จำนวนขวดพลาสติกที่รับคืนในแต่ละวัน</p>
+            </div>
+            <div style="position: relative;">
+              <select class="filter-select" aria-label="ช่วงเวลาแนวโน้ม" style="height: 32px; font-size: 12.5px; font-weight: 500; border: 1.5px solid #2F3532; border-radius: 9999px; background: #FFFFFF; padding: 0 14px; cursor: pointer;">
+                <option value="weekly">รายสัปดาห์</option>
+                <option value="monthly">รายเดือน</option>
+              </select>
+            </div>
+          </div>
+          <div style="height: 220px; position: relative;">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Right: Donut Chart (PET Only & Rejections) -->
+        <div class="wireframe-table-card">
+          <div class="card-header-row" style="margin-bottom: 8px;">
+            <div>
+              <h2 class="card-title" style="font-size: 16px; font-weight: 700; color: #1F2937; gap: 8px;">
+                <i data-lucide="target" style="width: 20px; height: 20px; color: #1F2937;"></i>
+                สัดส่วนประเภทขวดและผลการตรวจจับ
+              </h2>
+              <p style="font-size: 12.5px; color: #6B7280; margin-top: 3px;">จำแนกตามประเภทวัสดุและผลการตรวจจับของระบบ</p>
+            </div>
+            <span style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 12px; border-radius: 9999px; border: 1.5px solid #2F3532; background-color: #FFFFFF; font-size: 12px; font-weight: 600; color: #1F2937;">
+              สถิติสะสม
+            </span>
+          </div>
+
+          <!-- Donut Graphic Container -->
+          <div class="donut-chart-wrapper">
+            <canvas id="donutChart"></canvas>
+            <div class="donut-center-text">
+              <div class="donut-center-number">0</div>
+              <div class="donut-center-label">ขวดรวม</div>
+            </div>
+          </div>
+
+          <!-- 2-Column Breakdown matching Wireframe Layout -->
+          <div class="donut-legend-grid">
+            <div class="legend-col">
+              <div class="legend-item">
+                <div class="legend-label-group">
+                  <span class="legend-dot legend-dot-pet-small"></span>
+                  <span>PET เล็ก 600ml</span>
+                </div>
+                <span class="legend-value">0 (0%)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-label-group">
+                  <span class="legend-dot legend-dot-not-pet"></span>
+                  <span>วัสดุไม่ใช่ PET</span>
+                </div>
+                <span class="legend-value">0 (0%)</span>
+              </div>
+            </div>
+
+            <div class="legend-col">
+              <div class="legend-item">
+                <div class="legend-label-group">
+                  <span class="legend-dot legend-dot-pet-large"></span>
+                  <span>PET ใหญ่ 1500ml</span>
+                </div>
+                <span class="legend-value">0 (0%)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-label-group">
+                  <span class="legend-dot legend-dot-deformed"></span>
+                  <span>ขวดเสียรูป/บุบ</span>
+                </div>
+                <span class="legend-value">0 (0%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom: Recent Transactions matching Wireframe -->
+      <div class="wireframe-table-card">
+        <div class="card-header-row" style="margin-bottom: 16px;">
+          <h2 class="card-title" style="font-size: 16px; font-weight: 700; color: #1F2937; gap: 8px;">
+            <i data-lucide="inbox" style="width: 20px; height: 20px; color: #1F2937;"></i>
+            ธุรกรรมล่าสุดจากเครื่องรีไซเคิลอัตโนมัติ
+          </h2>
+          <a href="admin-reports.html" style="font-size: 13.5px; font-weight: 600; color: #1F2937; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+            <span>ดูทั้งหมด</span>
+            <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+          </a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-wireframe-table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ลำดับ</th>
+                <th>รหัสนิสิต</th>
+                <th>เครื่องรีไซเคิล</th>
+                <th>ประเภทขวด</th>
+                <th>ผลการตรวจสอบ</th>
+                <th>คะแนนที่ได้รับ</th>
+                <th>วันที่ทำรายการ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Empty state directly under header as in wireframe admin-01-dashboard.jpg -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Wireframe Empty State Container -->
+        <div class="table-empty-container">
+          <i data-lucide="inbox" class="table-empty-icon"></i>
+          <span class="table-empty-text">ยังไม่มีรายการธุรกรรม</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="admin-logout-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 400px; text-align: center;">
+      <div style="width: 52px; height: 52px; border-radius: 50%; background-color: #FFF5F5; color: #E03131; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <i data-lucide="log-out" style="width: 26px; height: 26px;"></i>
+      </div>
+      <h3 style="font-size: 18px; font-weight: 700; color: #1F2937; margin-bottom: 8px;">ยืนยันออกจากระบบผู้ดูแล</h3>
+      <p style="font-size: 14px; color: #6B7280; line-height: 1.5; margin-bottom: 24px;">คุณต้องการออกจากระบบบริหารจัดการส่วนกลางใช่หรือไม่?</p>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button class="btn btn-secondary" onclick="closeModal('admin-logout-modal')" style="flex: 1;">ยกเลิก</button>
+        <button class="btn-wireframe" onclick="handleAdminLogout()" style="flex: 1; border-color: #E03131; color: #E03131;">ยืนยันออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Admin JS -->
+  <script src="js/admin.js"></script>
+  <!-- Dashboard Charts JS -->
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

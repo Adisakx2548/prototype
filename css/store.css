@@ -1,0 +1,678 @@
+/**
+ * Bottle2Cash — Store Stylesheet (store.css)
+ * สำหรับหน้าหลักระบบสแกนและตรวจสอบคูปองของร้านค้าพันธมิตร
+ * ออกแบบตาม Wireframe (Stacked Cards Layout) และ Design System
+ */
+
+.store-body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: 'Noto Sans Thai', sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 20px 60px;
+}
+
+.store-container {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Card Base */
+.store-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-fast);
+}
+
+/* 1. Header Card */
+.store-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.store-header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.store-logo-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background-color: var(--color-primary-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(8, 127, 91, 0.15);
+  flex-shrink: 0;
+}
+
+.store-logo-box img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.store-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.store-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.store-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  background-color: #F8FAF9;
+  color: var(--color-text);
+}
+
+.store-pill-badge.primary {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-color: rgba(8, 127, 91, 0.2);
+}
+
+.store-header-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.store-header-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.btn-store-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 24px;
+  border: 1px solid var(--color-border);
+  background-color: #FFFFFF;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.btn-store-logout:hover {
+  background-color: #FFF5F5;
+  color: var(--color-danger);
+  border-color: #F8D7DA;
+}
+
+/* 2. Action Card: Camera Scan */
+.store-action-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.store-action-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.store-icon-square {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: #F4F7F5;
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+
+.store-action-text h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.store-action-text p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.btn-camera-scan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 24px;
+  background-color: #E2E8E5;
+  color: var(--color-text);
+  font-size: 14.5px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.btn-camera-scan:hover {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+/* 3. Input & Search Card */
+.store-input-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.store-input-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.store-input-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.store-search-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.store-search-input {
+  flex: 1;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background-color: #FFFFFF;
+  font-size: 15px;
+  color: var(--color-text);
+  font-family: inherit;
+  transition: all var(--transition-fast);
+}
+
+.store-search-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.12);
+}
+
+.btn-search-coupon {
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 24px;
+  background-color: #E2E8E5;
+  color: var(--color-text);
+  font-size: 14.5px;
+  font-weight: 600;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.btn-search-coupon:hover {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+/* Coupon Check Result Panel */
+.coupon-result-container {
+  margin-top: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  padding: 20px;
+  background-color: #FAFBFB;
+  display: none;
+}
+
+.coupon-status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.coupon-status-banner.status-valid {
+  background-color: #E6F8F0;
+  border: 1px solid #B8EAD4;
+  color: #0A6C44;
+}
+
+.coupon-status-banner.status-used {
+  background-color: #FFF4E5;
+  border: 1px solid #FFE2B8;
+  color: #B25E09;
+}
+
+.coupon-status-banner.status-expired {
+  background-color: #FDF2F2;
+  border: 1px solid #F8D7DA;
+  color: #D64545;
+}
+
+.coupon-status-banner.status-not-found {
+  background-color: #FDF2F2;
+  border: 1px solid #F8D7DA;
+  color: #D64545;
+}
+
+.coupon-status-banner.status-mismatch {
+  background-color: #FEF3F2;
+  border: 1px solid #FECDCA;
+  color: #B42318;
+}
+
+.coupon-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+  background-color: #FFFFFF;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+}
+
+.coupon-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.coupon-detail-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.coupon-detail-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.coupon-actions-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn-confirm-redeem {
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 22px;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 600;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-confirm-redeem:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-confirm-redeem:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 4. History Table Card */
+.store-history-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.store-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.store-history-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.store-history-title-group h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.store-history-title-group p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.store-count-badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+  background-color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* Table Style */
+.store-table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+
+.store-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.store-table th {
+  background-color: #F1F4F3;
+  color: var(--color-text);
+  font-weight: 600;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.store-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.store-table tr:last-child td {
+  border-bottom: none;
+}
+
+.store-table tr:hover td {
+  background-color: #F9FBFA;
+}
+
+/* Empty State */
+.store-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.store-empty-icon {
+  width: 48px;
+  height: 48px;
+  color: #A3B3AC;
+  margin-bottom: 14px;
+}
+
+.store-empty-text {
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* Mobile Sticky Topbar for Store / Shopict */
+.store-mobile-nav {
+  display: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .store-body {
+    padding: 0 16px 40px;
+  }
+
+  .store-mobile-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    margin: 0 -16px 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .store-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .store-mobile-logo-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: var(--color-primary-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(8, 127, 91, 0.15);
+    flex-shrink: 0;
+  }
+
+  .store-mobile-logo-box img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  .store-mobile-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .store-mobile-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1.2;
+  }
+
+  .store-mobile-handle {
+    font-size: 11px;
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .btn-store-logout-mobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #FFF5F5;
+    border: 1px solid #FCA5A5;
+    color: #DC2626;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-store-logout-mobile:hover,
+  .btn-store-logout-mobile:active {
+    background-color: #FEE2E2;
+  }
+
+  .store-header-card,
+  .store-action-card,
+  .store-history-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-store-logout {
+    display: none; /* ซ่อนปุ่มซ้ำซ้อนใน Header Card บนมือถือเนื่องจากมีในแถบเมนูด้านบนแล้ว */
+  }
+
+  .btn-camera-scan,
+  .store-count-badge {
+    align-self: flex-start;
+  }
+
+  .store-search-row {
+    flex-direction: column;
+  }
+
+  .btn-search-coupon {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .coupon-actions-row {
+    flex-direction: column;
+  }
+
+  .btn-confirm-redeem {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Modal Overlay & Dialog Styles for Store */
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background-color: rgba(15, 23, 42, 0.6) !important;
+  backdrop-filter: blur(4px) !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 9999 !important;
+  padding: 16px !important;
+}
+
+.modal-overlay.active {
+  display: flex !important;
+}
+
+.modal-dialog {
+  background-color: #FFFFFF !important;
+  border-radius: 18px !important;
+  width: 100% !important;
+  max-width: 480px !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+  overflow: hidden !important;
+}
+
+/* Real Camera Scanner Modal Styles */
+.qr-scanner-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #0B1410;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+#qr-camera-viewport {
+  width: 100% !important;
+  background-color: #0B1410;
+}
+
+#qr-camera-viewport video {
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.scanner-status-indicator {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.scanner-status-indicator.active {
+  background-color: #E6F8F0;
+  color: var(--color-primary);
+  border: 1px solid #B8EAD4;
+}
+
+.scanner-status-indicator.error {
+  background-color: #FDF2F2;
+  color: var(--color-danger);
+  border: 1px solid #F8D7DA;
+}
+
